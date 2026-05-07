@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pocket Portal - Editor de Novela Ligera</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            background: "#f5f5f7",
+            surface: "#ffffff",
+            ink: "#1e2430",
+            inkSoft: "#5a6270",
+            accent: "#155dfc",
+            accentSoft: "#dbe9ff",
+            success: "#0f9d5b",
+            warning: "#ea8600",
+            borderSoft: "#dde3ef",
+            panel: "#f9fbff"
+          },
+          fontFamily: {
+            ui: ["Sora", "sans-serif"],
+            prose: ["Literata", "serif"]
+          },
+          boxShadow: {
+            float: "0 24px 60px -24px rgba(21, 93, 252, 0.3)",
+            panel: "0 18px 40px -24px rgba(27, 36, 48, 0.18)"
+          },
+          keyframes: {
+            reveal: {
+              "0%": { opacity: "0", transform: "translateY(10px)" },
+              "100%": { opacity: "1", transform: "translateY(0)" }
+            }
+          },
+          animation: {
+            reveal: "reveal .45s ease-out forwards"
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --glass: rgba(255, 255, 255, 0.68);
+      --glass-border: rgba(255, 255, 255, 0.82);
+      --focus-ring: 0 0 0 3px rgba(21, 93, 252, 0.2);
+    }
+
+    body {
+      background:
+        radial-gradient(1200px 700px at 120% -20%, rgba(21, 93, 252, 0.14), transparent 50%),
+        radial-gradient(900px 600px at -20% 120%, rgba(18, 139, 199, 0.16), transparent 50%),
+        #f5f5f7;
+    }
+
+    .glass {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+    }
+
+    .field:focus,
+    .field:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+      border-color: rgba(21, 93, 252, 0.4);
+    }
+
+    .chapter-preview p {
+      margin-bottom: 1.35rem;
+      line-height: 1.88;
+      letter-spacing: 0.01em;
+    }
+
+    .gradient-btn {
+      background: linear-gradient(120deg, #155dfc 0%, #0e78f9 100%);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-ui text-ink min-h-screen">
+  <div class="min-h-screen grid lg:grid-cols-[280px_1fr]">
+    <aside class="hidden lg:flex flex-col border-r border-white/60 glass p-6 sticky top-0 h-screen animate-reveal">
+      <div class="mb-10">
+        <h1 class="text-xl font-extrabold tracking-tight text-accent">Pocket Portal</h1>
+        <p class="text-sm text-inkSoft mt-1">Panel Editorial</p>
+      </div>
+
+      <nav class="space-y-2 text-sm font-medium">
+        <button class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-inkSoft hover:bg-white/70 transition">
+          <span class="material-symbols-outlined">dashboard</span>
+          Dashboard
+        </button>
+        <button class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-white bg-accent shadow-float">
+          <span class="material-symbols-outlined">edit_note</span>
+          Editor de Capítulos
+        </button>
+        <button class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-inkSoft hover:bg-white/70 transition">
+          <span class="material-symbols-outlined">auto_stories</span>
+          Novelas
+        </button>
+        <button class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-inkSoft hover:bg-white/70 transition">
+          <span class="material-symbols-outlined">analytics</span>
+          Analíticas
+        </button>
+      </nav>
+
+      <div class="mt-auto pt-6 border-t border-borderSoft/60">
+        <p class="text-xs text-inkSoft">Modo</p>
+        <button id="themeToggle" class="mt-3 w-full rounded-xl px-4 py-3 border border-borderSoft bg-surface text-ink flex items-center justify-between hover:border-accent/40 transition">
+          <span class="text-sm">Tema lectura</span>
+          <span class="material-symbols-outlined text-[20px]" id="themeIcon">dark_mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="p-4 sm:p-6 lg:p-8">
+      <header class="glass rounded-2xl px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4 shadow-panel animate-reveal">
+        <div>
+          <p class="text-xs uppercase tracking-[0.18em] text-inkSoft">Workflow editorial</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Crear capítulo de novela ligera</h2>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-3">
+          <span id="saveState" class="text-xs sm:text-sm px-3 py-1.5 rounded-full bg-accentSoft text-accent font-semibold">Sin cambios</span>
+          <button id="resetDraft" class="px-4 py-2 rounded-full border border-borderSoft bg-surface text-sm hover:border-accent/40 transition">Limpiar borrador</button>
+        </div>
+      </header>
+
+      <section class="mt-6 grid xl:grid-cols-[minmax(380px,520px)_1fr] gap-6 items-start">
+        <form id="chapterForm" class="glass rounded-2xl p-4 sm:p-6 shadow-panel animate-reveal [animation-delay:.08s]">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <label class="block sm:col-span-1">
+              <span class="text-sm font-semibold text-ink">ID Novela</span>
+              <input id="novelId" name="novel_id" type="number" min="1" required class="field mt-2 w-full rounded-xl border-borderSoft bg-surface px-4 py-3 text-sm" placeholder="Ej: 18" />
+            </label>
+            <label class="block sm:col-span-1">
+              <span class="text-sm font-semibold text-ink">Número capítulo</span>
+              <input id="chapterNumber" name="chapter_number" type="number" min="1" step="0.1" required class="field mt-2 w-full rounded-xl border-borderSoft bg-surface px-4 py-3 text-sm" placeholder="Ej: 42" />
+            </label>
+          </div>
+
+          <label class="block mt-4">
+            <span class="text-sm font-semibold text-ink">Título</span>
+            <input id="title" name="title" type="text" required class="field mt-2 w-full rounded-xl border-borderSoft bg-surface px-4 py-3 text-sm" placeholder="La ciudad sumergida" />
+          </label>
+
+          <label class="block mt-4">
+            <span class="text-sm font-semibold text-ink">Resumen</span>
+            <textarea id="summary" name="summary" rows="3" class="field mt-2 w-full rounded-xl border-borderSoft bg-surface px-4 py-3 text-sm resize-y" placeholder="Resumen breve para ficha y listados"></textarea>
+          </label>
+
+          <div class="grid sm:grid-cols-2 gap-4 mt-4">
+            <label class="block">
+              <span class="text-sm font-semibold text-ink">Formato</span>
+              <select id="contentFormat" name="content_format" class="field mt-2 w-full rounded-xl border-borderSoft bg-surface px-4 py-3 text-sm">
+                <option value="markdown">Markdown</option>
+                <option value="plain">Texto plano</option>
+                <option value="html">HTML seguro</option>
+              </select>
+            </label>
+
+            <label class="block">
+              <span class="text-sm font-semibold text-ink">Publicar en</span>
+              <input id="publishAt" name="publish_at" type="datetime-local" class="field mt-2 w-full rounded-xl border-borderSoft bg-surface px-4 py-3 text-sm" />
+            </label>
+          </div>
+
+          <label class="block mt-4">
+            <span class="text-sm font-semibold text-ink">Contenido del capítulo</span>
+            <textarea id="content" name="content" rows="16" required class="field mt-2 w-full rounded-2xl border-borderSoft bg-surface px-4 py-4 text-[15px] font-prose resize-y" placeholder="Escribe aquí el capítulo..."></textarea>
+          </label>
+
+          <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div class="rounded-xl bg-panel border border-borderSoft px-3 py-2">
+              <p class="text-inkSoft">Palabras</p>
+              <p id="wordCount" class="text-base font-bold mt-1">0</p>
+            </div>
+            <div class="rounded-xl bg-panel border border-borderSoft px-3 py-2">
+              <p class="text-inkSoft">Min. lectura</p>
+              <p id="readingMinutes" class="text-base font-bold mt-1">1</p>
+            </div>
+            <div class="rounded-xl bg-panel border border-borderSoft px-3 py-2">
+              <p class="text-inkSoft">Estado</p>
+              <p id="statusPill" class="text-base font-bold mt-1 text-warning">Borrador</p>
+            </div>
+            <div class="rounded-xl bg-panel border border-borderSoft px-3 py-2">
+              <p class="text-inkSoft">Autosave</p>
+              <p id="autosaveState" class="text-base font-bold mt-1">Activo</p>
+            </div>
+          </div>
+
+          <label class="block mt-4">
+            <span class="text-sm font-semibold text-ink">Token API (opcional)</span>
+            <input id="apiToken" name="api_token" type="password" class="field mt-2 w-full rounded-xl border-borderSoft bg-surface px-4 py-3 text-sm" placeholder="Bearer token si el backend lo requiere" />
+          </label>
+
+          <label class="block mt-4">
+            <span class="text-sm font-semibold text-ink">API Base URL</span>
+            <input id="apiBase" name="api_base" type="url" class="field mt-2 w-full rounded-xl border-borderSoft bg-surface px-4 py-3 text-sm" value="https://api.cypher.cl" />
+          </label>
+
+          <div class="mt-6 flex flex-col sm:flex-row gap-3">
+            <button type="button" id="saveDraft" class="px-5 py-3 rounded-xl border border-borderSoft bg-surface hover:border-accent/40 transition font-semibold text-sm">
+              Guardar borrador
+            </button>
+            <button type="button" id="publishNow" class="px-5 py-3 rounded-xl gradient-btn text-white font-semibold text-sm shadow-float hover:brightness-110 transition">
+              Publicar capítulo
+            </button>
+          </div>
+
+          <div id="responseBox" class="hidden mt-4 rounded-xl border px-4 py-3 text-sm"></div>
+        </form>
+
+        <section class="glass rounded-2xl p-4 sm:p-6 shadow-panel animate-reveal [animation-delay:.16s]">
+          <div class="flex items-center justify-between gap-3">
+            <h3 class="text-lg sm:text-xl font-bold">Preview de lectura</h3>
+            <div class="flex items-center gap-2">
+              <button type="button" id="decreaseSize" class="w-9 h-9 rounded-full border border-borderSoft bg-surface hover:border-accent/40 transition">
+                <span class="material-symbols-outlined text-[20px]">remove</span>
+              </button>
+              <span id="fontScaleLabel" class="text-sm font-semibold min-w-12 text-center">100%</span>
+              <button type="button" id="increaseSize" class="w-9 h-9 rounded-full border border-borderSoft bg-surface hover:border-accent/40 transition">
+                <span class="material-symbols-outlined text-[20px]">add</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-4 rounded-2xl border border-borderSoft bg-surface overflow-hidden">
+            <div class="px-5 py-4 border-b border-borderSoft bg-gradient-to-r from-accentSoft/80 to-cyan-50">
+              <p class="text-xs uppercase tracking-[0.16em] text-inkSoft" id="previewChapterMeta">Capítulo 0</p>
+              <h4 id="previewTitle" class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">Tu título aparecerá aquí</h4>
+              <p id="previewSummary" class="text-sm text-inkSoft mt-2">El resumen se mostrará como subtítulo para orientar al lector.</p>
+            </div>
+
+            <article id="previewContent" class="chapter-preview font-prose text-[20px] leading-[1.88] text-ink px-5 sm:px-8 py-7 sm:py-9 min-h-[420px] bg-[#fffdf8]">
+              <p>Escribe en el editor y verás una vista previa editorial en tiempo real.</p>
+              <p>Esta área te ayuda a revisar ritmo de párrafo, longitud visual y fatiga lectora antes de publicar.</p>
+            </article>
+          </div>
+
+          <div class="mt-4 rounded-xl border border-borderSoft bg-panel p-4 text-sm text-inkSoft">
+            <p class="font-semibold text-ink mb-1">Endpoint conectado</p>
+            <p id="previewEndpoint">POST /v1/admin/novels/{novelId}/chapters</p>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div class="lg:hidden fixed bottom-0 left-0 right-0 border-t border-white/70 glass p-3 z-50">
+    <div class="grid grid-cols-2 gap-3 max-w-xl mx-auto">
+      <button type="button" id="saveDraftMobile" class="px-4 py-3 rounded-xl border border-borderSoft bg-surface font-semibold text-sm">Borrador</button>
+      <button type="button" id="publishNowMobile" class="px-4 py-3 rounded-xl gradient-btn text-white font-semibold text-sm">Publicar</button>
+    </div>
+  </div>
+
+  <script>
+    const els = {
+      form: document.getElementById("chapterForm"),
+      novelId: document.getElementById("novelId"),
+      chapterNumber: document.getElementById("chapterNumber"),
+      title: document.getElementById("title"),
+      summary: document.getElementById("summary"),
+      content: document.getElementById("content"),
+      contentFormat: document.getElementById("contentFormat"),
+      publishAt: document.getElementById("publishAt"),
+      apiToken: document.getElementById("apiToken"),
+      apiBase: document.getElementById("apiBase"),
+      wordCount: document.getElementById("wordCount"),
+      readingMinutes: document.getElementById("readingMinutes"),
+      statusPill: document.getElementById("statusPill"),
+      saveState: document.getElementById("saveState"),
+      autosaveState: document.getElementById("autosaveState"),
+      responseBox: document.getElementById("responseBox"),
+      previewTitle: document.getElementById("previewTitle"),
+      previewSummary: document.getElementById("previewSummary"),
+      previewContent: document.getElementById("previewContent"),
+      previewChapterMeta: document.getElementById("previewChapterMeta"),
+      previewEndpoint: document.getElementById("previewEndpoint"),
+      fontScaleLabel: document.getElementById("fontScaleLabel"),
+      themeToggle: document.getElementById("themeToggle"),
+      themeIcon: document.getElementById("themeIcon")
+    };
+
+    const DRAFT_KEY = "cypher_ui_novel_editor_draft_v1";
+    let currentStatus = "draft";
+    let fontScale = 100;
+
+    function countWords(text) {
+      return String(text || "")
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean).length;
+    }
+
+    function updateMetrics() {
+      const words = countWords(els.content.value);
+      const minutes = Math.max(1, Math.ceil(words / 220));
+      els.wordCount.textContent = words.toLocaleString("es-CL");
+      els.readingMinutes.textContent = String(minutes);
+      els.statusPill.textContent = currentStatus === "published" ? "Publicado" : "Borrador";
+      els.statusPill.className = currentStatus === "published"
+        ? "text-base font-bold mt-1 text-success"
+        : "text-base font-bold mt-1 text-warning";
+    }
+
+    function markdownToHtml(markdown) {
+      const escaped = markdown
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+
+      return escaped
+        .replace(/^### (.*)$/gim, "<h3 class='text-2xl font-bold mt-8 mb-4'>$1</h3>")
+        .replace(/^## (.*)$/gim, "<h2 class='text-3xl font-bold mt-10 mb-5'>$1</h2>")
+        .replace(/^# (.*)$/gim, "<h1 class='text-4xl font-extrabold mt-10 mb-6'>$1</h1>")
+        .replace(/\*\*(.*?)\*\*/gim, "<strong>$1</strong>")
+        .replace(/\*(.*?)\*/gim, "<em>$1</em>")
+        .replace(/\n\n+/g, "</p><p>")
+        .replace(/\n/g, "<br />");
+    }
+
+    function updatePreview() {
+      const chapter = els.chapterNumber.value || "0";
+      const title = els.title.value.trim() || "Tu título aparecerá aquí";
+      const summary = els.summary.value.trim() || "El resumen se mostrará como subtítulo para orientar al lector.";
+      const content = els.content.value.trim();
+
+      els.previewChapterMeta.textContent = `Capítulo ${chapter}`;
+      els.previewTitle.textContent = title;
+      els.previewSummary.textContent = summary;
+
+      if (!content) {
+        els.previewContent.innerHTML = "<p>Escribe en el editor y verás una vista previa editorial en tiempo real.</p><p>Esta área te ayuda a revisar ritmo de párrafo, longitud visual y fatiga lectora antes de publicar.</p>";
+        return;
+      }
+
+      if (els.contentFormat.value === "html") {
+        els.previewContent.innerHTML = content;
+        return;
+      }
+
+      if (els.contentFormat.value === "markdown") {
+        els.previewContent.innerHTML = `<p>${markdownToHtml(content)}</p>`;
+        return;
+      }
+
+      const plain = content
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\n\n+/g, "</p><p>")
+        .replace(/\n/g, "<br />");
+
+      els.previewContent.innerHTML = `<p>${plain}</p>`;
+    }
+
+    function serializeForm() {
+      return {
+        novel_id: els.novelId.value,
+        chapter_number: els.chapterNumber.value,
+        title: els.title.value,
+        summary: els.summary.value,
+        content: els.content.value,
+        content_format: els.contentFormat.value,
+        publish_at: els.publishAt.value,
+        api_base: els.apiBase.value,
+        has_token: Boolean(els.apiToken.value)
+      };
+    }
+
+    function saveDraftLocal() {
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(serializeForm()));
+        els.saveState.textContent = "Borrador guardado";
+      } catch {
+        els.saveState.textContent = "No se pudo guardar";
+      }
+    }
+
+    function loadDraftLocal() {
+      try {
+        const raw = localStorage.getItem(DRAFT_KEY);
+        if (!raw) {
+          return;
+        }
+
+        const parsed = JSON.parse(raw);
+        els.novelId.value = parsed.novel_id || "";
+        els.chapterNumber.value = parsed.chapter_number || "";
+        els.title.value = parsed.title || "";
+        els.summary.value = parsed.summary || "";
+        els.content.value = parsed.content || "";
+        els.contentFormat.value = parsed.content_format || "markdown";
+        els.publishAt.value = parsed.publish_at || "";
+        els.apiBase.value = parsed.api_base || "https://api.cypher.cl";
+        els.saveState.textContent = "Borrador recuperado";
+      } catch {
+        els.saveState.textContent = "Sin cambios";
+      }
+    }
+
+    function clearResponse() {
+      els.responseBox.classList.add("hidden");
+      els.responseBox.textContent = "";
+      els.responseBox.className = "hidden mt-4 rounded-xl border px-4 py-3 text-sm";
+    }
+
+    function showResponse(ok, message) {
+      els.responseBox.classList.remove("hidden");
+      els.responseBox.textContent = message;
+      els.responseBox.className = ok
+        ? "mt-4 rounded-xl border px-4 py-3 text-sm border-green-200 bg-green-50 text-green-700"
+        : "mt-4 rounded-xl border px-4 py-3 text-sm border-red-200 bg-red-50 text-red-700";
+    }
+
+    async function submitChapter(status) {
+      clearResponse();
+      currentStatus = status;
+      updateMetrics();
+
+      const novelId = Number.parseInt(els.novelId.value, 10);
+      const chapterNumber = Number(els.chapterNumber.value);
+      const title = els.title.value.trim();
+      const content = els.content.value.trim();
+
+      if (!novelId || novelId <= 0) {
+        showResponse(false, "Debes ingresar un ID de novela valido.");
+        return;
+      }
+
+      if (!chapterNumber || chapterNumber <= 0) {
+        showResponse(false, "Debes ingresar un numero de capitulo valido.");
+        return;
+      }
+
+      if (!title) {
+        showResponse(false, "El titulo del capitulo es obligatorio.");
+        return;
+      }
+
+      if (!content) {
+        showResponse(false, "El contenido del capitulo es obligatorio.");
+        return;
+      }
+
+      const apiBase = (els.apiBase.value || "").trim().replace(/\/$/, "");
+      if (!apiBase) {
+        showResponse(false, "Debes configurar API Base URL.");
+        return;
+      }
+
+      const endpoint = `${apiBase}/v1/admin/novels/${novelId}/chapters`;
+      els.previewEndpoint.textContent = `POST ${endpoint}`;
+
+      const payload = {
+        chapter_number: chapterNumber,
+        title,
+        summary: els.summary.value.trim() || null,
+        content,
+        content_format: els.contentFormat.value,
+        status,
+        publish_at: els.publishAt.value || null
+      };
+
+      els.saveState.textContent = "Guardando...";
+
+      try {
+        const headers = {
+          "Content-Type": "application/json"
+        };
+
+        const token = els.apiToken.value.trim();
+        if (token) {
+          headers.Authorization = `Bearer ${token}`;
+        }
+
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers,
+          body: JSON.stringify(payload)
+        });
+
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+          const errMsg = data?.error || `Error ${response.status} al guardar.`;
+          showResponse(false, errMsg);
+          els.saveState.textContent = "Error al guardar";
+          return;
+        }
+
+        const chapterId = data?.id ? `ID ${data.id}` : "sin ID";
+        showResponse(true, `Capitulo guardado correctamente (${chapterId}). Estado: ${status}.`);
+        els.saveState.textContent = status === "published" ? "Publicado" : "Borrador guardado";
+        saveDraftLocal();
+      } catch {
+        showResponse(false, "No se pudo conectar con la API. Revisa CORS, URL o token.");
+        els.saveState.textContent = "Error de red";
+      }
+    }
+
+    function updateFontScale(nextValue) {
+      fontScale = Math.max(85, Math.min(125, nextValue));
+      els.previewContent.style.fontSize = `${(20 * fontScale) / 100}px`;
+      els.fontScaleLabel.textContent = `${fontScale}%`;
+    }
+
+    function updateTheme() {
+      const dark = document.documentElement.classList.toggle("dark");
+      document.body.classList.toggle("bg-[#16181d]", dark);
+      document.body.classList.toggle("text-[#f1f3f8]", dark);
+      els.themeIcon.textContent = dark ? "light_mode" : "dark_mode";
+    }
+
+    ["input", "change"].forEach((eventName) => {
+      els.form.addEventListener(eventName, () => {
+        updateMetrics();
+        updatePreview();
+        els.saveState.textContent = "Con cambios";
+      });
+    });
+
+    document.getElementById("saveDraft").addEventListener("click", () => submitChapter("draft"));
+    document.getElementById("publishNow").addEventListener("click", () => submitChapter("published"));
+    document.getElementById("saveDraftMobile").addEventListener("click", () => submitChapter("draft"));
+    document.getElementById("publishNowMobile").addEventListener("click", () => submitChapter("published"));
+
+    document.getElementById("decreaseSize").addEventListener("click", () => updateFontScale(fontScale - 5));
+    document.getElementById("increaseSize").addEventListener("click", () => updateFontScale(fontScale + 5));
+    document.getElementById("themeToggle").addEventListener("click", updateTheme);
+
+    document.getElementById("resetDraft").addEventListener("click", () => {
+      localStorage.removeItem(DRAFT_KEY);
+      els.form.reset();
+      els.apiBase.value = "https://api.cypher.cl";
+      currentStatus = "draft";
+      clearResponse();
+      updateMetrics();
+      updatePreview();
+      els.saveState.textContent = "Borrador limpiado";
+    });
+
+    loadDraftLocal();
+    updateMetrics();
+    updatePreview();
+    updateFontScale(100);
+
+    setInterval(() => {
+      saveDraftLocal();
+      els.autosaveState.textContent = "Sincronizado";
+      window.setTimeout(() => {
+        els.autosaveState.textContent = "Activo";
+      }, 1000);
+    }, 8000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Webtoon Reader</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#ffb393",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#302f39",
+                        "on-tertiary-fixed": "#360f00",
+                        "surface-container-highest": "#e4e1ed",
+                        "surface-container-high": "#eae6f3",
+                        "on-surface-variant": "#334155",
+                        "surface": "#FCFBF8",
+                        "inverse-on-surface": "#f3effb",
+                        "on-primary-container": "#c1beff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#1b1b23",
+                        "error": "#ba1a1a",
+                        "surface-container": "#f0ecf8",
+                        "surface-tint": "#5148d7",
+                        "secondary": "#ba0035",
+                        "on-secondary-fixed-variant": "#920028",
+                        "on-secondary-fixed": "#40000c",
+                        "on-primary-fixed": "#100069",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "surface-container-low": "#F5F4F0",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#692400",
+                        "glass-border": "rgba(255, 255, 255, 0.3)",
+                        "primary": "#2a14b4",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c7c4d7",
+                        "inverse-primary": "#c3c0ff",
+                        "surface-dim": "#dcd8e4",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e4e1ed",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#e3dfff",
+                        "secondary-fixed-dim": "#ffb3b6",
+                        "primary-container": "#4338ca",
+                        "on-surface": "#1E293B",
+                        "secondary-container": "#e21e49",
+                        "tertiary-fixed-dim": "#ffb597",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "glass-bg": "rgba(255, 255, 255, 0.4)",
+                        "outline": "#777586",
+                        "on-secondary-container": "#fffbff",
+                        "tertiary-fixed": "#ffdbcd",
+                        "tertiary-container": "#8f3400",
+                        "secondary-fixed": "#ffdada",
+                        "on-primary-fixed-variant": "#372abf",
+                        "background": "#fcf8ff",
+                        "surface-bright": "#fcf8ff",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "8px",
+                        "sm": "16px",
+                        "gutter": "24px",
+                        "md": "24px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "64px",
+                        "unit": "4px",
+                        "lg": "40px",
+                        "xl": "64px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Newsreader"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Newsreader"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["20px", { "lineHeight": "32px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased min-h-screen selection:bg-primary selection:text-on-primary">
+<!-- Content Canvas: Infinite Vertical Scroll -->
+<main class="w-full max-w-[720px] mx-auto flex flex-col items-center">
+<!-- Chapter Top Spacing -->
+<div class="h-xl w-full flex items-center justify-center bg-surface">
+<span class="font-label-md text-label-md text-outline">Chapter 42: The Awakening</span>
+</div>
+<!-- Manga Images (Full Width, No Margins, No Gaps) -->
+<div class="w-full flex flex-col items-center justify-start bg-black">
+<img alt="anime style illustration of a young warrior looking up at a giant glowing crystal in a dark cavern" class="w-full h-auto object-cover block m-0 p-0 border-none" data-alt="anime style illustration of a young warrior looking up at a giant glowing crystal in a dark cavern, dramatic lighting, highly detailed" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7lns3OAiyDbZX6pZfzcubdOjK-0w8sKg4Zi1i6SbidzvPjJOEDGmIEyFYqDpvm0glruXY8Kp6Bobxwz09j5kiQ-KK42h09qtYM-UQ-UjojzVGeRbDncMdThy4EP-9hJqaYY3i_3O6Nb985ma-1lGe7vbwvBsVI8zsbFp6Cpc4bJvFQZDl1MyUQnY8ohytbjgpL5IGnIYJj-WvjgDjWJPhSprxgYHCwKZfzetoE_UraX_W5j0erYd950B6dJ39PQEaSbTJGlXcU0M"/>
+<img alt="anime style illustration close up of glowing crystal with magical energy particles floating around it" class="w-full h-auto object-cover block m-0 p-0 border-none" data-alt="anime style illustration close up of glowing crystal with magical energy particles floating around it, deep blue and purple hues, cinematic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCN43V0FSZoUgBbSEqLtZ2zW1jpsPmY2hl-UDrrSF3UolIvjuV8ZaFuHx9QYt4ECpkgomTZ1euEl6wIhXBN61X4AVAaVFlnwHcYSUJjFmY29t_VR2Heov_pzsNoobwOGS0T_elgdbTpjvVOGyDZqfDpncnztB6Gcz4WvPfhrHSkhB8_VeRI8CgVWMiU_wt1mJjBQbA2XjQXg6nL89e9lTkBs17piqmIBfJmvj4WYKEJGy41wXjqf2OXEq7GrDi538AEmoOMbAKEAPw"/>
+<img alt="anime style illustration character with eyes wide open in surprise reflecting a bright blue light" class="w-full h-auto object-cover block m-0 p-0 border-none" data-alt="anime style illustration character with eyes wide open in surprise reflecting a bright blue light, intense emotion, dramatic shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhFFyY2bR8_KedL2qbq-Pxr6dp0KkZa4-G889g5fzNSXQQ9TYDi5qNeWYg4H7FDX7j2WZrtuqD7n8pU_ZCPAD7ihGJGqEa8rjXbMFyIpn9PiDf-dWW96XQUtW_GGq5uxdveEl7EOScLlBS8fMLqB1CdT_Ywvicw8LD6uDCAR813zJXAujQiA6DBymAUU-jnrHyYJKj5fnTaTifUwAMsOuPAeb5fUbFaHh5kBqJTHGhApllNIfvxBHj_WDCFgIfxwoFTDVUxwktJKc"/>
+<img alt="anime style illustration wide shot of a magical explosion shattering a cavern floor into floating rocks" class="w-full h-auto object-cover block m-0 p-0 border-none" data-alt="anime style illustration wide shot of a magical explosion shattering a cavern floor into floating rocks, dynamic action, bright energy beams" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXjkohuvP5GiBIzpfAip46fY4W-6jwgtwRdm97HnsFjtvsnp6j85kUUUH43LSPjNXptHqN9vEnu5BaSijMo9dF5hrzbaKFFC_a0jb1HyVy0hElGT3J8Df2KpjYnAClNmqrRIXEvxPVJ-TkbLSwJI3hP88s4qZ0n864kF1m9G28xj4lmHwXHWzw2WBj02R6LKLkc8i9ebR0hQVjv1kMhBqpByB65oac7btVrxtJ6lDf2FbdYC96YUPLIiA2QxArhDy92YiwpXA5xS0"/>
+</div>
+<!-- Chapter End Spacing -->
+<div class="h-[200px] w-full flex flex-col items-center justify-center bg-surface gap-sm">
+<span class="font-label-md text-label-md text-outline">End of Chapter 42</span>
+<div class="flex gap-sm">
+<button class="bg-surface-container-highest text-on-surface-variant rounded-full px-sm py-xs font-label-md text-label-md hover:bg-surface-dim transition-colors">
+                    Leave a Comment
+                </button>
+<button class="bg-surface-container-highest text-on-surface-variant rounded-full px-sm py-xs font-label-md text-label-md hover:bg-surface-dim transition-colors">
+                    Share
+                </button>
+</div>
+</div>
+</main>
+<!-- Top App Bar (Floating Glass) -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 py-4 max-w-[720px] left-1/2 -translate-x-1/2 bg-white/70 dark:bg-slate-900/70 backdrop-blur-[32px] shadow-[0_40px_60px_-15px_rgba(0,0,0,0.04)] border-b-0">
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-indigo-700 dark:text-indigo-400 hover:bg-indigo-50/50 dark:hover:bg-slate-800/50 transition-colors duration-300">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+</button>
+<h1 class="text-xl font-black text-indigo-900 dark:text-white tracking-tighter">Pocket Portal</h1>
+<div class="flex gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-indigo-700 dark:text-indigo-400 hover:bg-indigo-50/50 dark:hover:bg-slate-800/50 transition-colors duration-300">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">bookmark</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-indigo-700 dark:text-indigo-400 hover:bg-indigo-50/50 dark:hover:bg-slate-800/50 transition-colors duration-300">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+</button>
+</div>
+</header>
+<!-- Bottom Reading Controls (Floating Glass Pill) -->
+<nav class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm rounded-full bg-white/60 dark:bg-slate-900/60 backdrop-blur-[40px] shadow-[0_20px_40px_rgba(67,56,202,0.1)] flex items-center justify-between px-2 py-2 border-none">
+<!-- Previous Chapter -->
+<button class="w-12 h-12 flex items-center justify-center rounded-full text-slate-400 dark:text-slate-500 hover:text-indigo-500 hover:bg-indigo-50/50 transition-all">
+<span class="material-symbols-outlined">skip_previous</span>
+</button>
+<!-- Chapter Scrubber / Progress -->
+<div class="flex-1 flex flex-col items-center justify-center px-4">
+<span class="text-[10px] uppercase tracking-widest font-bold text-indigo-700 dark:text-indigo-400">Chapter 42</span>
+<div class="w-full h-1 bg-surface-container-highest rounded-full mt-1 overflow-hidden">
+<div class="h-full bg-primary-container w-[45%] rounded-full"></div>
+</div>
+</div>
+<!-- Next Chapter (Primary Action) -->
+<button class="w-12 h-12 flex items-center justify-center rounded-full bg-primary-container text-on-primary shadow-lg hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined">skip_next</span>
+</button>
+</nav>
+</body></html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pocket Portal - Anime Playback</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#ffb3b6",
+                    "surface-container-lowest": "#FFFFFF",
+                    "on-primary-fixed": "#100069",
+                    "glass-border": "rgba(255, 255, 255, 0.3)",
+                    "on-primary-container": "#c1beff",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb597",
+                    "surface-container-highest": "#e4e1ed",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-low": "#f6f2fe",
+                    "on-surface": "#1b1b23",
+                    "secondary-fixed": "#ffdada",
+                    "glass-bg": "rgba(255, 255, 255, 0.4)",
+                    "on-background": "#1b1b23",
+                    "surface-dim": "#dcd8e4",
+                    "surface-container": "#f0ecf8",
+                    "inverse-on-surface": "#f3effb",
+                    "primary-fixed": "#e3dfff",
+                    "tertiary": "#692400",
+                    "on-primary-fixed-variant": "#372abf",
+                    "inverse-primary": "#c3c0ff",
+                    "inverse-surface": "#302f39",
+                    "on-tertiary-container": "#ffb393",
+                    "on-secondary-container": "#fffbff",
+                    "on-secondary-fixed": "#40000c",
+                    "surface-bright": "#fcf8ff",
+                    "surface-variant": "#e4e1ed",
+                    "primary-container": "#4338ca",
+                    "outline-variant": "#c7c4d7",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "outline": "#777586",
+                    "tertiary-fixed": "#ffdbcd",
+                    "on-tertiary-fixed": "#360f00",
+                    "surface": "#FCFBF8",
+                    "secondary": "#ba0035",
+                    "tertiary-container": "#8f3400",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#920028",
+                    "on-surface-variant": "#464554",
+                    "background": "#fcf8ff",
+                    "surface-tint": "#5148d7",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "primary": "#2a14b4",
+                    "secondary-container": "#e21e49",
+                    "error": "#ba1a1a",
+                    "surface-container-high": "#eae6f3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "24px",
+                    "margin-desktop": "64px",
+                    "margin-mobile": "16px",
+                    "lg": "40px",
+                    "unit": "4px",
+                    "sm": "16px",
+                    "gutter": "24px",
+                    "xs": "8px",
+                    "xl": "64px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Inter"],
+                    "body-md": ["Newsreader"],
+                    "headline-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Newsreader"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "body-lg": ["20px", {"lineHeight": "32px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { background-color: #FCFBF8; } /* surface */
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased overflow-x-hidden selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Shared Component: TopAppBar -->
+<header class="fixed top-0 w-full border-b border-white/20 dark:border-white/10 z-50 bg-stone-50/80 dark:bg-stone-900/80 backdrop-blur-2xl shadow-[0_20px_40px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-center px-6 h-20 max-w-[1440px] mx-auto">
+<!-- Brand Logo -->
+<div class="text-2xl font-bold text-indigo-900 dark:text-indigo-50 italic font-['Inter'] tracking-tight">
+                Pocket Portal
+            </div>
+<!-- Trailing Icons & Profile -->
+<div class="flex items-center gap-4">
+<button class="text-indigo-700 dark:text-indigo-400 hover:bg-indigo-50/50 dark:hover:bg-indigo-900/20 transition-all scale-95 duration-200 ease-out p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">notifications</span>
+</button>
+<button class="text-indigo-700 dark:text-indigo-400 hover:bg-indigo-50/50 dark:hover:bg-indigo-900/20 transition-all scale-95 duration-200 ease-out p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">bookmarks</span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant/30 ml-2 shadow-sm">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="portrait of a young woman with soft cinematic lighting against a dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlmwSt2m1SoyHc0JgE3zQbBAPxAJH-mq2yuDcqC5dgbSf4M_JNVuLcdr8uKTKaj31lggt_ot_ZvSR5Mba2bUJrCdBtFjDipObCyEH4_jtI2oJAWt7F5FqZbjUFWiVCgNmSUifD6WE4RjqEQmkSeEIXpWNb6rPMUMzMrLEjX8Ku_5ObE_DITW-LhAvrb6-KUKH3WjWJ5jqnrqSdffAbN78neW7SavwHD-AXEX5NM_K04q3EAw6QXmWWKZBd8q3WwcPn3FFAa9Sxglk"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Note: BottomNavBar is intentionally suppressed as this is a task-focused playback view -->
+<main class="pt-[100px] pb-xl px-6 md:px-margin-desktop max-w-[1440px] mx-auto">
+<!-- Video Player (Near Fullscreen & Glassmorphism Controls) -->
+<div class="relative w-full aspect-video md:aspect-[21/9] rounded-[24px] overflow-hidden shadow-[0_40px_80px_-20px_rgba(42,20,180,0.1)] group bg-inverse-surface">
+<!-- Video Placeholder Image -->
+<img alt="Video frame" class="w-full h-full object-cover" data-alt="cinematic wide shot of a futuristic cyberpunk city at night with neon lights reflecting in puddles, moody atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp8QDsoWSIO2JvNnC7BtnKI3_DwyOdj71Ku_7IZTvwdRTZY_IDYWZwUb7SzREafQRGp3JxCyZC5krAL7HwN9yupdV7QgP5P_GUu-P3YygdDEgqpwGrTkvjd-BegnCSDg4TqthjiKcgVKxDsAvL0V2O8LS8jIp__qlq1rTEt-T-T2DQHCMKK0x-YzjZ-n_V3eK6OW3b44ZzVu7jgq9dpV_qUSHXU84wwhN44pB7nXUjPGRheky-rl4EzC7o0X_vc0FPZt0RX_iP1Oc"/>
+<!-- Subtle Dark Gradient Overlay for Contrast -->
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-black/30 pointer-events-none transition-opacity duration-500 group-hover:opacity-80"></div>
+<!-- Top Info (Visible on hover) -->
+<div class="absolute top-8 left-8 right-8 flex justify-between items-start opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-[-10px] group-hover:translate-y-0">
+<div class="flex items-center gap-4">
+<button class="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white hover:bg-white/20 transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div>
+<h2 class="font-headline-md text-headline-md text-white drop-shadow-md">Episode 12: The Turning Point</h2>
+<p class="font-label-md text-label-md text-white/70">Neon Genesis Echoes</p>
+</div>
+</div>
+</div>
+<!-- Central Play/Pause State (Subtle) -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="w-24 h-24 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 flex items-center justify-center text-white opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 ease-out">
+<span class="material-symbols-outlined text-[48px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<!-- Bottom Glassmorphism Controls -->
+<div class="absolute bottom-6 left-6 right-6 lg:left-12 lg:right-12">
+<div class="bg-black/20 backdrop-blur-[32px] border border-white/10 rounded-full h-16 flex items-center px-6 gap-6 text-white opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 ease-out shadow-2xl">
+<button class="hover:text-primary-fixed transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pause</span>
+</button>
+<button class="hover:text-primary-fixed transition-colors">
+<span class="material-symbols-outlined">skip_next</span>
+</button>
+<!-- Progress Bar -->
+<div class="flex-1 h-1.5 bg-white/20 rounded-full relative cursor-pointer group/progress">
+<!-- Buffered -->
+<div class="absolute top-0 left-0 h-full w-1/2 bg-white/30 rounded-full"></div>
+<!-- Played -->
+<div class="absolute top-0 left-0 h-full w-1/3 bg-primary-fixed rounded-full shadow-[0_0_12px_rgba(227,223,255,0.6)]"></div>
+<!-- Scrubber Handle -->
+<div class="absolute top-1/2 left-1/3 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-white rounded-full shadow-md scale-0 group-hover/progress:scale-100 transition-transform"></div>
+</div>
+<span class="text-sm font-label-md text-label-md tracking-wider opacity-80">08:24 <span class="opacity-50 mx-1">/</span> 23:40</span>
+<div class="flex items-center gap-4 ml-2 border-l border-white/20 pl-6">
+<button class="hover:text-primary-fixed transition-colors relative">
+<span class="material-symbols-outlined">subtitles</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-primary-fixed rounded-full"></span>
+</button>
+<button class="hover:text-primary-fixed transition-colors">
+<span class="material-symbols-outlined">volume_up</span>
+</button>
+<button class="hover:text-primary-fixed transition-colors">
+<span class="material-symbols-outlined">fullscreen</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Layout Split: Meta Information & Episode List -->
+<div class="mt-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Anime Meta Info -->
+<div class="lg:col-span-4 flex flex-col gap-md pr-0 lg:pr-8">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface leading-tight mb-4">Neon Genesis <br/> Echoes</h1>
+<!-- Tags/Chips -->
+<div class="flex flex-wrap gap-3 mb-6">
+<span class="px-5 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md tracking-wide">Sci-Fi</span>
+<span class="px-5 py-2 rounded-full bg-surface-container-highest text-on-surface font-label-md text-label-md tracking-wide">Mecha</span>
+<span class="px-5 py-2 rounded-full bg-surface-container-highest text-on-surface font-label-md text-label-md tracking-wide">Psychological</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-justify">
+                        In a world recovering from the devastating Second Impact, a new generation of emotionally fractured pilots must interface with biomechanical entities to fend off mysterious invaders. As the battles intensify, the thin lines separating humanity, machine, and divinity begin to irrevocably blur.
+                    </p>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-4 mt-4">
+<button class="bg-primary text-on-primary font-label-md text-label-md h-[56px] px-8 rounded-full flex items-center justify-center gap-3 hover:bg-primary-container hover:text-on-primary-container transition-colors shadow-[0_15px_30px_-10px_rgba(42,20,180,0.3)]">
+<span class="material-symbols-outlined text-[20px]">add</span> Add to Library
+                    </button>
+<button class="bg-surface-container-low text-on-surface font-label-md text-label-md h-[56px] w-[56px] rounded-full flex items-center justify-center hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+</div>
+</div>
+<!-- Right Column: Episode List -->
+<div class="lg:col-span-8 flex flex-col gap-2">
+<!-- Header -->
+<div class="flex justify-between items-end mb-4 px-2">
+<h3 class="font-headline-lg text-headline-lg text-on-surface text-[24px]">Episodes</h3>
+<button class="flex items-center gap-1 font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors py-2 px-4 rounded-full hover:bg-surface-container-low">
+                        Season 1 <span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Episode Item: Active/Playing -->
+<div class="flex items-center gap-6 p-3 rounded-[16px] bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="relative w-40 md:w-48 aspect-video rounded-lg overflow-hidden shrink-0 shadow-sm">
+<img alt="Episode thumbnail" class="w-full h-full object-cover" data-alt="thumbnail showing a robotic eye glowing in the dark, cinematic lighting, cyberpunk style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeFF9BO5rujtR4QO-qn0HjL1cl4ZMku32hxlESPoLI8zbH_J0IcJR3-HNXC_Iqw1CQlQMIOHed1o-7o5lkKh1WccNZ74uDvCgXP5qwC0kqO7DhHL44k5tz7bNbcl9G2i-SDRBOXrGXHDmcflfvOBHigA_tBTE2PPzGOxOVTxK902vrTwYtzqpdzXJgKMMqDeLlcQQpd_PARDZUmUL3ZXGWduftGp2s0ly1gA1P0SKBzSmXXZhpLPTbLCTmXFaD-6BCjPdWSIBPyVM"/>
+<div class="absolute inset-0 bg-primary/20 mix-blend-overlay"></div>
+<!-- Playing Overlay -->
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center backdrop-blur-[2px]">
+<div class="flex items-end gap-1 h-6">
+<div class="w-1.5 h-full bg-primary-fixed rounded-t-sm animate-pulse"></div>
+<div class="w-1.5 h-2/3 bg-primary-fixed rounded-t-sm animate-pulse" style="animation-delay: 150ms"></div>
+<div class="w-1.5 h-4/5 bg-primary-fixed rounded-t-sm animate-pulse" style="animation-delay: 300ms"></div>
+</div>
+</div>
+<div class="absolute bottom-2 right-2 bg-black/60 backdrop-blur-md px-2 py-0.5 rounded text-white text-[10px] font-label-md tracking-wider">23:40</div>
+</div>
+<div class="flex-1 min-w-0 pr-4">
+<div class="font-label-md text-label-md text-primary mb-1">Episode 12</div>
+<h4 class="font-headline-md text-headline-md text-on-surface text-[18px] leading-snug truncate">The Turning Point</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-[14px] line-clamp-1 mt-1 opacity-80">As the core breach expands, Shinji must make a choice.</p>
+</div>
+</div>
+<!-- Episode Item: Next/Unwatched -->
+<div class="flex items-center gap-6 p-3 rounded-[16px] hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="relative w-40 md:w-48 aspect-video rounded-lg overflow-hidden shrink-0">
+<img alt="Episode thumbnail" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="thumbnail showing an abstract geometric structure floating in a red sky, minimalist sci-fi" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgN7-se1T_k30koIbUBu-pPVe7R699VY7mtBvEvftbKZtHL0FIWMfzFFh5_CGHVKgKkjvdAVFH0dfu2gGYy2LseoZsRdWszJArU1j4bzSris33FQ_010t8qeZ02KXSU4yzHsXXakxl9_wnfvgDeWYqVcGe1A__VAqMyccyYYZfKPFN1zE9agtYmovm0q-NKSQhbQNudpJp-csmDI415g-N5T4iWr--K4Mv3Xo3NAp125H_zfRAztGBni9WA1soy5QA7e-nNz_2cwU"/>
+<div class="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors"></div>
+<!-- Hover Play Button -->
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/30 shadow-lg">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-2 right-2 bg-black/60 backdrop-blur-md px-2 py-0.5 rounded text-white text-[10px] font-label-md tracking-wider">24:10</div>
+</div>
+<div class="flex-1 min-w-0 pr-4">
+<div class="font-label-md text-label-md text-outline mb-1">Episode 13</div>
+<h4 class="font-headline-md text-headline-md text-on-surface text-[18px] leading-snug truncate">Descent into the Terminal Dogma</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-[14px] line-clamp-1 mt-1 opacity-80">A new threat approaches from the upper atmosphere.</p>
+</div>
+</div>
+<!-- Episode Item: Unwatched (Further down) -->
+<div class="flex items-center gap-6 p-3 rounded-[16px] hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="relative w-40 md:w-48 aspect-video rounded-lg overflow-hidden shrink-0">
+<img alt="Episode thumbnail" class="w-full h-full object-cover filter brightness-90 transition-transform duration-500 group-hover:scale-105" data-alt="thumbnail showing a serene landscape with a massive crater, soft ambient lighting, anime background style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnDNOwmd6dT-QMMIv8BQRtcds6xxvH0SYXaTedJNkIHd39USOG6XhBNkP6v4LafVxpCvXFUPQ3xh1FA23QvP1_6-yt9nKUUWuEh6myPBpPe7J38SRXVZ_t6XAdRyc7mUESR36rY7s0v35A94sw-AteKg-syVIFYpRD6SsllTNXRUiUMh5TLA6aSGjqPaZQKCqCL8SAAd1ywWvbbg6phEFk6UktEX1yrp8oTvHLLNEVoIcKi6fx0F6ex3ZxuESzHR9ekD89bz8JfUE"/>
+<div class="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors"></div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/30 shadow-lg">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-2 right-2 bg-black/60 backdrop-blur-md px-2 py-0.5 rounded text-white text-[10px] font-label-md tracking-wider">23:55</div>
+</div>
+<div class="flex-1 min-w-0 pr-4">
+<div class="font-label-md text-label-md text-outline mb-1">Episode 14</div>
+<h4 class="font-headline-md text-headline-md text-on-surface text-[18px] leading-snug truncate">Awakening</h4>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

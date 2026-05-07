@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard - Biblioteca - The Pocket Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=Newsreader:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-lowest": "#ffffff",
+                      "glass-border": "rgba(255, 255, 255, 0.3)",
+                      "inverse-surface": "#302f39",
+                      "surface-variant": "#e4e1ed",
+                      "tertiary": "#692400",
+                      "tertiary-container": "#8f3400",
+                      "primary": "#2a14b4",
+                      "on-surface": "#1E293B",
+                      "surface-container-highest": "#e4e1ed",
+                      "on-secondary": "#ffffff",
+                      "tertiary-fixed": "#ffdbcd",
+                      "primary-container": "#4338ca",
+                      "on-primary": "#ffffff",
+                      "surface-container": "#f0ecf8",
+                      "on-tertiary-container": "#ffb393",
+                      "surface-dim": "#dcd8e4",
+                      "on-error": "#ffffff",
+                      "on-tertiary-fixed": "#360f00",
+                      "error": "#ba1a1a",
+                      "on-surface-variant": "#464554",
+                      "surface-container-low": "#F5F4F0",
+                      "outline": "#777586",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed-dim": "#ffb597",
+                      "on-primary-container": "#c1beff",
+                      "secondary-container": "#e21e49",
+                      "inverse-primary": "#c3c0ff",
+                      "secondary": "#ba0035",
+                      "surface-bright": "#fcf8ff",
+                      "on-tertiary-fixed-variant": "#7d2d00",
+                      "on-error-container": "#93000a",
+                      "on-background": "#1b1b23",
+                      "background": "#fcf8ff",
+                      "inverse-on-surface": "#f3effb",
+                      "glass-bg": "rgba(255, 255, 255, 0.4)",
+                      "primary-fixed": "#e3dfff",
+                      "on-secondary-fixed": "#40000c",
+                      "surface": "#FCFBF8",
+                      "surface-tint": "#5148d7",
+                      "surface-container-high": "#eae6f3",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "on-primary-fixed-variant": "#372abf",
+                      "on-secondary-container": "#fffbff",
+                      "on-secondary-fixed-variant": "#920028",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed-dim": "#ffb3b6",
+                      "outline-variant": "#c7c4d7",
+                      "on-primary-fixed": "#100069",
+                      "secondary-fixed": "#ffdada"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "64px",
+                      "sm": "16px",
+                      "lg": "40px",
+                      "unit": "4px",
+                      "margin-mobile": "16px",
+                      "xs": "8px",
+                      "md": "24px",
+                      "xl": "64px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Newsreader"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Newsreader"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-surface font-headline-lg text-on-surface antialiased overflow-x-hidden min-h-screen">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-screen w-72 backdrop-blur-3xl border-r border-white/20 bg-stone-50/80 dark:bg-slate-950/80 z-50 hidden md:flex flex-col p-6 gap-2 shadow-[40px_0_80px_-15px_rgba(0,0,0,0.04)]">
+<div class="mb-xl px-4">
+<h1 class="text-xl font-black tracking-tighter text-indigo-700 dark:text-indigo-300">Pocket Portal</h1>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1">Panel de Control</p>
+</div>
+<div class="flex-1 flex flex-col gap-sm">
+<a class="flex items-center gap-3 px-4 py-3 text-stone-500 dark:text-slate-400 hover:bg-white/30 dark:hover:bg-white/5 transition-all duration-300 rounded-xl font-inter text-sm font-medium tracking-tight" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<!-- Active Tab -->
+<a class="flex items-center gap-3 px-4 py-3 text-indigo-700 dark:text-indigo-300 bg-white/50 dark:bg-white/5 rounded-xl shadow-sm hover:bg-white/30 dark:hover:bg-white/5 transition-all duration-300 font-inter text-sm font-medium tracking-tight" href="#" style="border: 1px solid rgba(255,255,255,1); box-shadow: 0 0 10px rgba(255,255,255,0.5);">
+<span class="material-symbols-outlined">library_books</span>
+                Biblioteca
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-stone-500 dark:text-slate-400 hover:bg-white/30 dark:hover:bg-white/5 transition-all duration-300 rounded-xl font-inter text-sm font-medium tracking-tight" href="#">
+<span class="material-symbols-outlined">group</span>
+                Usuarios
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-stone-500 dark:text-slate-400 hover:bg-white/30 dark:hover:bg-white/5 transition-all duration-300 rounded-xl font-inter text-sm font-medium tracking-tight" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+                Analíticas
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-stone-500 dark:text-slate-400 hover:bg-white/30 dark:hover:bg-white/5 transition-all duration-300 rounded-xl font-inter text-sm font-medium tracking-tight" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Ajustes
+            </a>
+</div>
+<div class="mt-auto">
+<a class="w-full h-14 bg-primary-container text-on-primary rounded-full font-label-md text-label-md flex items-center justify-center gap-xs shadow-[0_20px_40px_-10px_rgba(67,56,202,0.3)] hover:opacity-90 transition-opacity" href="../editor_capitulo_novela_dashboard/code.html">
+<span class="material-symbols-outlined">add</span>
+                                Subir Nuevo Contenido
+                        </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="md:ml-72 flex-1 flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 w-full backdrop-blur-2xl border-b border-white/10 bg-stone-50/40 dark:bg-slate-950/40 shadow-none flex justify-between items-center h-20 px-12">
+<div class="flex items-center gap-4 bg-surface-container-lowest rounded-full px-4 py-2 shadow-[0_8px_30px_rgb(0,0,0,0.04)] w-96">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full font-label-md text-label-md text-on-surface placeholder-outline outline-none" placeholder="Buscar en la biblioteca..." type="text"/>
+</div>
+<div class="flex items-center gap-6">
+<button class="w-10 h-10 rounded-full flex items-center justify-center bg-glass-bg backdrop-blur-[32px] border border-glass-border text-stone-400 dark:text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center bg-glass-bg backdrop-blur-[32px] border border-glass-border text-stone-400 dark:text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors">
+<span class="material-symbols-outlined">history_edu</span>
+</button>
+<button class="font-label-md text-label-md text-stone-400 dark:text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors">Ayuda</button>
+<img alt="Avatar del Administrador" class="w-10 h-10 rounded-full object-cover shadow-sm" data-alt="Professional headshot of a person with short hair smiling softly against a neutral grey background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBD_EeHRdr9UAkBS-XtHRftJlAkJNOxTUps1ZzD9DcLkMgm0qX-FDaTAWQTbFvSxk5wdKyDggPgw2wDwxSkJvFnM2n0OrBpicLLUTPB_tCkdi67yPhpxTfTUwZN-ojiWoTmNMmLdrtguIozWbXV0c9CQB3JYOhslvy_WeQl5wcHJm7V2y7BeM6u_O-innorBAh5k9ZS5fwWSaJ8nrjhdvk4dS4f7dOB7tI0T60btCHpr7HXsl-1NwDBUbmY-NTOZbKj-3Lea7_VKyE"/>
+</div>
+</header>
+<div class="p-12 flex-1">
+<div class="mb-lg flex justify-between items-end">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-surface">Resumen de Biblioteca</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Métricas generales del portal</p>
+</div>
+</div>
+<!-- Metrics Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md mb-xl">
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-3 mb-4 text-outline">
+<span class="material-symbols-outlined">auto_stories</span>
+<span class="font-label-md text-label-md">Total de Novelas</span>
+</div>
+<p class="font-display-lg text-display-lg text-primary">1,248</p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-3 mb-4 text-outline">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-md text-label-md">Capítulos Publicados</span>
+</div>
+<p class="font-display-lg text-display-lg text-primary">34,902</p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-3 mb-4 text-outline">
+<span class="material-symbols-outlined">visibility</span>
+<span class="font-label-md text-label-md">Vistas Totales</span>
+</div>
+<p class="font-display-lg text-display-lg text-primary">8.4M</p>
+</div>
+</div>
+<!-- Content Management List -->
+<div class="mb-lg flex justify-between items-end">
+<h3 class="font-headline-md text-headline-md text-on-surface">Gestión de Contenido</h3>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface-container-lowest rounded-full font-label-md text-label-md text-on-surface-variant shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">filter_list</span> Filtrar
+                    </button>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<!-- Row 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.04)] flex items-center gap-6 hover:bg-surface-container-low transition-colors duration-300">
+<img alt="Cover" class="w-16 h-24 object-cover rounded-lg shadow-sm" data-alt="Abstract fluid art with deep blues and purples swirling together like a galaxy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB96k4cLzuNc6wD5Q_kLGBG3jp0BKSMLbduKCq897mPAcjmaIpo2RVcUG6fC5Ivd7lLESlcEUCpEkz4whngnDl8bB87TvOaoMbeQnlJ5BqZJvcz4PbNNFkBKRMfhKNPeqqePV04MaZ7sX8XCa3FmBjzc60-iTwig_56pNVmcBdwJHCw_8s_wM8TKMZK_GAkY9PAB_j0qfxMk4ayPyCDfVpVHP-TN1UPWwdzpB6PtaCJq7FS_fo5AESVtDZAMwK-I1IV1ri3M9W1i1U"/>
+<div class="flex-1">
+<h4 class="font-headline-lg text-[20px] leading-tight font-semibold text-on-surface mb-1">Ecos del Vacío</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Por A. K. Martinez</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 bg-surface-container-high rounded-full font-label-md text-[12px] text-on-surface">Fantasía</span>
+</div>
+<div class="w-32">
+<span class="px-3 py-1 bg-primary-fixed/20 text-primary-container rounded-full font-label-md text-[12px] flex items-center justify-center w-fit">Publicado</span>
+</div>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">bar_chart</span>
+</button>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.04)] flex items-center gap-6 hover:bg-surface-container-low transition-colors duration-300">
+<img alt="Cover" class="w-16 h-24 object-cover rounded-lg shadow-sm" data-alt="Cyberpunk city street at night with neon signs reflecting in rain puddles" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaRYtCY1oUUTJBQgfVClCIcr7AACc1pxfCPlr_IBjLPUXKytdhRRIupuYAdUWF0-f15fNExlwxTjD-OiE87mbUhaIL4lyW9dyYWiDZa9O7s7M-uYgUTwTvet9FJzvdsG8eTKIBPt-dsORgglSw6ydHcz-63yisQw_2ewmyx-KKISFtdMa43LvcpCDflo6hRwyan3P1Wljzx9uZz31Y1f6DVl5ZNQfcGmO8UIbGh-aMjVBCcn7jwrXRlW-yD99S95yg8rB0gHpWoDo"/>
+<div class="flex-1">
+<h4 class="font-headline-lg text-[20px] leading-tight font-semibold text-on-surface mb-1">Neon Genesis: Protocolo</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Por Sarah Chen</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 bg-surface-container-high rounded-full font-label-md text-[12px] text-on-surface">Sci-Fi</span>
+</div>
+<div class="w-32">
+<span class="px-3 py-1 bg-outline-variant/30 text-on-surface-variant rounded-full font-label-md text-[12px] flex items-center justify-center w-fit">Borrador</span>
+</div>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">bar_chart</span>
+</button>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.04)] flex items-center gap-6 hover:bg-surface-container-low transition-colors duration-300">
+<img alt="Cover" class="w-16 h-24 object-cover rounded-lg shadow-sm" data-alt="Vintage botanical illustration of a blooming red rose on aged parchment paper" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBD86ySkf7of_vGuQU7rGvUShth11H1lJoVx2tScIEg8tYQBYeaC6lbLw810u47EtC7dVaGaPmEWvXAXLL2yROmlGBbYAwwL04wMHnncVSr5m_ikp-8v0rEt76McAxCbGYPk6W9SFXN7spIFBU8yDhH9v6hNVxWpKDND5iANciA_E7RJA-0EHlKW8nRH03-LcGJS3uel_nqxxl_eaCXCZMdmlSkSRCw60NkvXVir4hq1nHGcgav4yt6-PStK6TzW0xs8kKDURKamiQ"/>
+<div class="flex-1">
+<h4 class="font-headline-lg text-[20px] leading-tight font-semibold text-on-surface mb-1">El Jardín de Cristal</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Por Elena Rojas</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 bg-surface-container-high rounded-full font-label-md text-[12px] text-on-surface">Romance</span>
+</div>
+<div class="w-32">
+<span class="px-3 py-1 bg-primary-fixed/20 text-primary-container rounded-full font-label-md text-[12px] flex items-center justify-center w-fit">Publicado</span>
+</div>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">bar_chart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,233 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --pp-bg: #fcfbf8;
+  --pp-surface: #ffffff;
+  --pp-surface-soft: #f5f4f0;
+  --pp-ink: #1b1b23;
+  --pp-muted: #5c5d71;
+  --pp-border: rgba(117, 117, 134, 0.2);
+  --pp-primary: #2a14b4;
+  --pp-primary-strong: #4338ca;
+  --pp-primary-fog: rgba(67, 56, 202, 0.16);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --pp-bg: #0a0a0f;
+  --pp-surface: #14141f;
+  --pp-surface-soft: #1a1a2e;
+  --pp-ink: #e2e8f0;
+  --pp-muted: #94a3b8;
+  --pp-border: rgba(255, 255, 255, 0.1);
+  --pp-primary: #818cf8;
+  --pp-primary-strong: #6366f1;
+  --pp-primary-fog: rgba(99, 102, 241, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at 100% -30%, rgba(67, 56, 202, 0.14), transparent 46%),
+    radial-gradient(circle at -20% 120%, rgba(67, 56, 202, 0.1), transparent 44%), var(--pp-bg);
+  color: var(--pp-ink);
+  font-family: "Inter", sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root[data-theme="dark"] body {
+  background: radial-gradient(circle at 100% -30%, rgba(99, 102, 241, 0.08), transparent 46%),
+    radial-gradient(circle at -20% 120%, rgba(99, 102, 241, 0.06), transparent 44%), var(--pp-bg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.pp-glass {
+  background: color-mix(in srgb, var(--pp-surface) 62%, transparent);
+  border: 1px solid var(--pp-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.pp-frost {
+  background: color-mix(in srgb, var(--pp-surface) 78%, transparent);
+  border: 1px solid var(--pp-border);
+  box-shadow: 0 20px 45px -20px rgba(20, 15, 55, 0.22);
+}
+
+:root[data-theme="dark"] .pp-frost {
+  box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.5);
+}
+
+.pp-card-shadow {
+  box-shadow: 0 24px 60px -30px rgba(33, 23, 96, 0.35);
+}
+
+:root[data-theme="dark"] .pp-card-shadow {
+  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.6);
+}
+
+.pp-soft-shadow {
+  box-shadow: 0 20px 40px -26px rgba(10, 13, 25, 0.25);
+}
+
+:root[data-theme="dark"] .pp-soft-shadow {
+  box-shadow: 0 20px 40px -26px rgba(0, 0, 0, 0.5);
+}
+
+.pp-serif {
+  font-family: "Newsreader", serif;
+}
+
+.pp-headline {
+  font-family: "Lora", serif;
+}
+
+.pp-line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pp-line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pp-line-clamp-4 {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pp-scroll-slim {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(67, 56, 202, 0.4) transparent;
+}
+
+.pp-scroll-slim::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.pp-scroll-slim::-webkit-scrollbar-thumb {
+  background: rgba(67, 56, 202, 0.45);
+  border-radius: 999px;
+}
+
+.reader-html p {
+  margin: 0 0 1.4rem;
+}
+
+.reader-html p:last-child {
+  margin-bottom: 0;
+}
+
+.reader-html ul,
+.reader-html ol {
+  margin: 0 0 1.4rem 1.4rem;
+  padding: 0;
+}
+
+.reader-html li {
+  margin: 0.35rem 0;
+}
+
+.reader-html blockquote {
+  margin: 1.6rem 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--pp-border);
+  color: var(--pp-muted);
+}
+
+.reader-html hr {
+  border: 0;
+  border-top: 1px solid var(--pp-border);
+  margin: 2rem 0;
+}
+
+.reader-html a {
+  color: var(--pp-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@keyframes ppRiseIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ppGlow {
+  0%,
+  100% {
+    box-shadow: 0 20px 40px -18px rgba(67, 56, 202, 0.45);
+  }
+
+  50% {
+    box-shadow: 0 26px 54px -16px rgba(67, 56, 202, 0.58);
+  }
+}
+
+.pp-rise {
+  animation: ppRiseIn 560ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.pp-glow {
+  animation: ppGlow 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-rise,
+  .pp-glow {
+    animation: none;
+  }
+}
+
+/* Spoiler tags: ||texto|| → hidden text revealed on click */
+.spoiler {
+  background: var(--pp-ink);
+  color: transparent;
+  border-radius: 4px;
+  padding: 1px 6px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  user-select: none;
+}
+
+.spoiler.revealed {
+  background: var(--pp-primary-fog);
+  color: var(--pp-ink);
+  cursor: text;
+  user-select: auto;
+}

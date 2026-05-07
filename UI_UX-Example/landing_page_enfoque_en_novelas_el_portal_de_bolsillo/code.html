@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>El Portal de Bolsillo - Landing Page</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Lora:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-dim": "#dcd8e4",
+                        "on-primary-container": "#c1beff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#360f00",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#c3c0ff",
+                        "surface-container-low": "#F5F4F0",
+                        "glass-border": "rgba(255, 255, 255, 0.3)",
+                        "surface-container-highest": "#e4e1ed",
+                        "tertiary-fixed-dim": "#ffb597",
+                        "primary-container": "#4338ca",
+                        "outline-variant": "#c7c4d7",
+                        "secondary-container": "#e21e49",
+                        "inverse-surface": "#302f39",
+                        "on-secondary-fixed": "#40000c",
+                        "surface-container-high": "#eae6f3",
+                        "on-surface": "#1b1b23",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#8f3400",
+                        "glass-bg": "rgba(255, 255, 255, 0.4)",
+                        "surface-bright": "#fcf8ff",
+                        "on-secondary-container": "#fffbff",
+                        "background": "#fcf8ff",
+                        "inverse-on-surface": "#f3effb",
+                        "on-primary-fixed": "#100069",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "tertiary": "#692400",
+                        "on-surface-variant": "#334155",
+                        "secondary-fixed": "#ffdada",
+                        "on-secondary": "#ffffff",
+                        "surface": "#FCFBF8",
+                        "on-tertiary-container": "#ffb393",
+                        "secondary-fixed-dim": "#ffb3b6",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#372abf",
+                        "surface-variant": "#e4e1ed",
+                        "secondary": "#ba0035",
+                        "outline": "#777586",
+                        "surface-container": "#f0ecf8",
+                        "on-background": "#1b1b23",
+                        "primary-fixed": "#e3dfff",
+                        "primary": "#2a14b4",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#920028",
+                        "tertiary-fixed": "#ffdbcd",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "surface-tint": "#5148d7"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "margin-desktop": "64px",
+                        "xs": "8px",
+                        "unit": "4px",
+                        "lg": "40px",
+                        "xl": "64px",
+                        "md": "24px",
+                        "sm": "16px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px"
+                    },
+                    fontFamily: {
+                        "headline-lg": ["Lora", "serif"],
+                        "display-lg": ["Lora", "serif"],
+                        "headline-md": ["Lora", "serif"],
+                        "body-lg": ["Newsreader", "serif"],
+                        "label-md": ["Inter", "sans-serif"],
+                        "body-md": ["Newsreader", "serif"]
+                    },
+                    fontSize: {
+                        "headline-lg": ["36px", { "lineHeight": "44px", "fontWeight": "600", "letterSpacing": "-0.01em" }],
+                        "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "body-lg": ["20px", { "lineHeight": "34px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600", "textTransform": "uppercase" }],
+                        "body-md": ["17px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-4 inset-x-4 rounded-full z-50 bg-white/40 dark:bg-slate-900/40 backdrop-blur-[32px] border border-white/20 dark:border-white/10 shadow-lg shadow-indigo-900/5 hidden md:flex justify-between items-center px-8 h-16 w-auto transition-all duration-300">
+<div class="flex items-center gap-4">
+<h1 class="font-sans tracking-tight text-lg font-bold text-indigo-900 dark:text-indigo-100">El Portal de Bolsillo</h1>
+</div>
+<nav class="flex items-center gap-8">
+<!-- Active: text-indigo-700 font-semibold, Inactive: text-slate-600 dark:text-slate-400 -->
+<a class="text-indigo-700 font-semibold hover:bg-white/20 transition-all duration-300 px-4 py-2 rounded-full text-label-md font-label-md" href="#">Inicio</a>
+<a class="text-slate-600 dark:text-slate-400 hover:bg-white/20 transition-all duration-300 px-4 py-2 rounded-full text-label-md font-label-md" href="#">Biblioteca</a>
+<a class="text-slate-600 dark:text-slate-400 hover:bg-white/20 transition-all duration-300 px-4 py-2 rounded-full text-label-md font-label-md" href="#">Explorar</a>
+</nav>
+<div class="flex items-center gap-2">
+<button class="p-2 text-indigo-700 dark:text-indigo-400 hover:bg-white/20 transition-all duration-300 rounded-full scale-95 active:scale-90 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button class="p-2 text-indigo-700 dark:text-indigo-400 hover:bg-white/20 transition-all duration-300 rounded-full scale-95 active:scale-90 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-indigo-700 dark:text-indigo-400 hover:bg-white/20 transition-all duration-300 rounded-full scale-95 active:scale-90 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-32 pb-40 md:pb-32 px-margin-mobile md:px-margin-desktop">
+<!-- Hero Section -->
+<section class="mb-32 relative max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center min-h-[600px]">
+<!-- Text Content -->
+<div class="md:col-span-6 z-10 pr-8 md:pr-0">
+<h2 class="font-display-lg text-display-lg text-on-surface mb-6 tracking-tight">
+                        El canto del <br/><span class="text-primary italic font-display-lg">Océano Profundo</span>
+</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-lg">
+                        Una novela ligera que redefine la fantasía épica. Acompaña a Elara en su travesía solitaria a través de los mares estelares en busca del conocimiento perdido de los Antiguos.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-primary-container text-on-primary rounded-full px-8 h-[56px] font-label-md text-label-md inline-flex items-center justify-center hover:opacity-90 transition-opacity shadow-[0_20px_40px_rgba(67,56,202,0.2)]">
+                            Sumergirse en la historia
+                        </button>
+<button class="bg-transparent border border-outline-variant text-on-surface rounded-full px-8 h-[56px] font-label-md text-label-md inline-flex items-center justify-center hover:bg-surface-container-highest transition-colors">
+                            Leer sinopsis
+                        </button>
+</div>
+</div>
+<!-- Vertical Featured Image -->
+<div class="md:col-span-5 md:col-start-8 relative mt-16 md:mt-0 z-0">
+<div class="relative w-full max-w-md mx-auto aspect-[2/3] rounded-lg overflow-hidden shadow-[0_40px_80px_rgba(0,0,0,0.15)] transform md:-translate-x-8 md:translate-y-8">
+<img alt="Hero Light Novel Cover" class="w-full h-full object-cover" data-alt="dramatic epic anime fantasy landscape with towering ancient ruins glowing magical runes and a solitary cloaked figure looking out at sunset soft atmospheric lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBM-plU9D4B1xNca3S1eYBIQbBTr6s_IEYBBktotfBURyNdLNSkKAkKY736ZsixP4d8tBhMC05MRFfR-cn7xsY29YkyQu38jCQ1KSnXsmrETvjLasCF51ZEmGOMWQYuHeHH4fcG4bHV18R4plrMpIToit67UQM-8gbmyhBbmbsMXKemWjhklTFuMGrWXTCx_m2lAVFwH22BUv45onbLuAQf1n3PT5k2Pd62xZti043Lwd1Z7RUBhgyTsZLmA-y6-yo_1VjZvisTxG0"/>
+<!-- Floating Minimal Metadata -->
+<div class="absolute bottom-6 left-6 bg-white/90 backdrop-blur-md px-4 py-3 rounded-md shadow-lg border border-white/50">
+<span class="text-[10px] font-label-md text-primary font-bold tracking-widest uppercase mb-1 block">Tomo I</span>
+<div class="flex items-center gap-1 text-sm font-medium text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-yellow-500" data-icon="star" data-weight="fill">star</span> 4.9/5
+                            </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- New Section: Lecturas Recomendadas -->
+<section class="max-w-7xl mx-auto mb-32">
+<div class="flex items-end justify-between mb-16">
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Lecturas Recomendadas</h3>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-12">
+<!-- Book 1 -->
+<article class="flex flex-col sm:flex-row gap-8 group cursor-pointer">
+<div class="w-full sm:w-48 shrink-0 aspect-[2/3] bg-surface-container-lowest rounded-md overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.06)] group-hover:shadow-[0_20px_40px_rgba(42,20,180,0.1)] transition-all duration-500">
+<img alt="Light Novel Cover" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9Ak14EMU8O_2xaoXnal7nuoxGABCrpvcqV-Y-hujYXHiKYNynK-4qMQwCieYwA8ZdNIFqXy-HydChVM2Xk7oR_kVFnnFPr_hMPRFyW-HS7fBL7hcZVoghhKyorebZAeyvVDj3HHMfBXJqvYfQqbK2KGqv0qqVYfmEW9E_EQJo40k7lBhqG66_FX3n_rISA_SfVKwDUq6HeBV-e7djm7eLOfo7N1d_s1xM8YyyJ7WKYFHm9vcO7L9JOriVOq27a19jBFiVyA7wzTo"/>
+</div>
+<div class="flex flex-col justify-center">
+<div class="flex items-center gap-3 mb-3 text-xs font-label-md text-primary font-bold tracking-widest uppercase">
+<span>Fantasía</span>
+<span class="w-1 h-1 rounded-full bg-primary/40"></span>
+<span>12 hrs est.</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-4 group-hover:text-primary transition-colors">Cielos de Cristal</h4>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-4">
+                            En un mundo donde las nubes son sólidas y los barcos navegan por el cielo, un joven cartógrafo descubre un pergamino antiguo que señala hacia la mítica tierra de cristal, desencadenando una carrera contrarreloj frente a despiadados piratas aéreos.
+                        </p>
+<div class="mt-6">
+<span class="text-primary font-label-md text-sm hover:underline flex items-center gap-1 w-max">
+                                Leer primer capítulo <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</span>
+</div>
+</div>
+</article>
+<!-- Book 2 -->
+<article class="flex flex-col sm:flex-row gap-8 group cursor-pointer">
+<div class="w-full sm:w-48 shrink-0 aspect-[2/3] bg-surface-container-lowest rounded-md overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.06)] group-hover:shadow-[0_20px_40px_rgba(42,20,180,0.1)] transition-all duration-500">
+<img alt="Light Novel Cover" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDthXQ6hdgLiMgVJFVBokBNc6rr_3irLNPQ8Z8KdMBmWBUBcIJQ8uEk0YF9HpZXobs3jrpx4aKru8faW8APwtynf9HuKWou1kKlwVgdyIcCvWUx-63YjgIxahQDYg5pi6bFd6u3tJOGjp7bZENgTH7hl7iG-KLMescdgBvyUCe7cA0qDn4FEMI_jwR1f8MiQklwFiOJOfPnq1aXTIgzvo5fHE9U2FpdCMIK5sF0Dkjzs0fCvncY2lKkloJ6xM0qjd-_X06XmSUwB5g"/>
+</div>
+<div class="flex flex-col justify-center">
+<div class="flex items-center gap-3 mb-3 text-xs font-label-md text-primary font-bold tracking-widest uppercase">
+<span>Histórico Ficción</span>
+<span class="w-1 h-1 rounded-full bg-primary/40"></span>
+<span>8 hrs est.</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-4 group-hover:text-primary transition-colors">Camino del Ronin</h4>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-4">
+                            Un relato poético sobre el honor y la redención. Sigue los pasos de Kenshin, un samurái sin señor que vaga por el Japón feudal resolviendo misterios locales mientras huye de las sombras de su propio pasado violento y busca la paz interior.
+                        </p>
+<div class="mt-6">
+<span class="text-primary font-label-md text-sm hover:underline flex items-center gap-1 w-max">
+                                Leer primer capítulo <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</span>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- Tonal Shift Separator (No lines) -->
+<div class="w-full h-32 bg-gradient-to-b from-transparent to-surface-container-low/30 -mx-margin-mobile md:-mx-margin-desktop px-margin-mobile md:px-margin-desktop mb-16 pt-16">
+<!-- Tendencias Section -->
+<section class="max-w-7xl mx-auto">
+<div class="flex items-end justify-between mb-12">
+<div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-2">Tendencias de la Semana</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Las novelas más cautivadoras del momento.</p>
+</div>
+<button class="text-primary font-label-md text-label-md hover:underline flex items-center gap-1 hidden sm:flex">
+                        Ver catálogo completo <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- 2:3 Card Grid -->
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-8">
+<!-- Card 1 -->
+<article class="group cursor-pointer">
+<div class="aspect-[2/3] bg-surface-container-lowest rounded-md overflow-hidden mb-4 shadow-[0_10px_20px_rgba(0,0,0,0.04)] group-hover:shadow-[0_20px_40px_rgba(42,20,180,0.08)] transition-shadow duration-500 relative">
+<img alt="Manga Cover" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwQDr7-vVj51ZSTwUj8ehp08DacKCUAjXVCrsbdx3DjixnN0XhBSvqVlsPj629ApvcUtPe_z4PQhzR3CJpGXzXn9Gu3slzkA5gMUPTiZCzB3Qwg2BfQdwlJwRhS3XE9qL1-JLEv3nbJXBf2KP1WaZ79vUu1kvvPZwYYHXuIB2zNl79mUjxo-rIpBhvzkv_xecFsWpWgR6i_Qy-O8jJzm9Xh_PSz7OFao-kyMklL9dH2ICYGnjpkrv1hUslGX_ZaR4IGB5okl9Ua40"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+</div>
+<h4 class="font-headline-md text-[18px] leading-tight text-on-surface truncate group-hover:text-primary transition-colors">Ecos del Vacío</h4>
+<p class="font-body-md text-on-surface-variant text-sm mt-1">Alta Fantasía</p>
+</article>
+<!-- Card 2 -->
+<article class="group cursor-pointer">
+<div class="aspect-[2/3] bg-surface-container-lowest rounded-md overflow-hidden mb-4 shadow-[0_10px_20px_rgba(0,0,0,0.04)] group-hover:shadow-[0_20px_40px_rgba(42,20,180,0.08)] transition-shadow duration-500 relative">
+<img alt="Manga Cover" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoE8FwVGGHi-BezmRyLVMXtCdGfWxIfrUBtUqToCt1xfS6iPtrWGFApz76z--RfgTqB4fDp9nkR4gQ0O1pNJsS-cP2XadK4WCgKUZVslhK2ss36rvVXVkCHlqgKmRF9bB7ncH2vXXpF77XFs4USK7h3bgp1-gT-IKRIdppX9DANTLvJwGFPi3tMBd5kuglpP_xjpQSGeaBznxA5CcaqXPGrhD-ByQh-BQAC0ivNpmFkvfGZH_3AP8EzO8jwJxRLW9BmuEDKuBnja8"/>
+</div>
+<h4 class="font-headline-md text-[18px] leading-tight text-on-surface truncate group-hover:text-primary transition-colors">Sangre de Asfalto</h4>
+<p class="font-body-md text-on-surface-variant text-sm mt-1">Thriller Urbano</p>
+</article>
+<!-- Card 3 -->
+<article class="group cursor-pointer hidden sm:block">
+<div class="aspect-[2/3] bg-surface-container-lowest rounded-md overflow-hidden mb-4 shadow-[0_10px_20px_rgba(0,0,0,0.04)] group-hover:shadow-[0_20px_40px_rgba(42,20,180,0.08)] transition-shadow duration-500 relative">
+<img alt="Manga Cover" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVSj7dHOv5iem8kNOxttUwCq1coPkDtUxPyjFQXg0m4q73gT2FDL_L5M2PpBLR1pDptgK7CJCyVtGkRpBNY7wk928uu-reJebwp0MnMIs_MFU4p5V1oM4k_1rShnz8ZRVmVbzaa9XVXJQvc2e_aFSk1nFCeuuEQmnbRyWG9Mo5k_ugmaYpJ0Yu1sEm92SgBWijP6sTTbeT5qIlTa9gn9Wqnra1RFfCuLjewhUOSbw33JdWYlCBwDXlvONy3OK6EYu8ndCdXTwiiUA"/>
+</div>
+<h4 class="font-headline-md text-[18px] leading-tight text-on-surface truncate group-hover:text-primary transition-colors">Ojo del Cosmos</h4>
+<p class="font-body-md text-on-surface-variant text-sm mt-1">Sci-Fi Fiolosófico</p>
+</article>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-6 inset-x-6 rounded-full z-50 bg-white/60 dark:bg-slate-900/60 backdrop-blur-[32px] shadow-[0_20px_50px_rgba(67,56,202,0.15)] flex justify-around items-center h-16 px-4 border border-white/50">
+<!-- Active -->
+<button class="flex flex-col items-center justify-center bg-indigo-700 text-white rounded-full w-10 h-10 shadow-lg shadow-indigo-500/30 transition-transform duration-300 ease-out group">
+<span class="material-symbols-outlined text-[20px]" data-icon="home">home</span>
+</button>
+<!-- Inactive -->
+<button class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 w-10 h-10 hover:text-indigo-600 transition-colors group">
+<span class="material-symbols-outlined text-[20px]" data-icon="auto_stories">auto_stories</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 w-10 h-10 hover:text-indigo-600 transition-colors group">
+<span class="material-symbols-outlined text-[20px]" data-icon="explore">explore</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 w-10 h-10 hover:text-indigo-600 transition-colors group">
+<span class="material-symbols-outlined text-[20px]" data-icon="person">person</span>
+</button>
+</nav>
+</body></html>

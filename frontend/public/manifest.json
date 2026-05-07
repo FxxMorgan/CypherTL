@@ -1,0 +1,26 @@
+{
+  "name": "Cypher — Novelas, Manga & Anime",
+  "short_name": "Cypher",
+  "description": "Tu portal de lectura inmersiva. Explora novelas, manga y anime curado por la comunidad.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a0a0f",
+  "theme_color": "#6366f1",
+  "lang": "es",
+  "categories": ["entertainment", "books"],
+  "icons": [
+    {
+      "src": "/vite.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/vite.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

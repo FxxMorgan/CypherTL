@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Detalles de Obra - El Portal de Bolsillo</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#dcd8e4",
+                    "on-primary-container": "#c1beff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed": "#360f00",
+                    "on-error-container": "#93000a",
+                    "inverse-primary": "#c3c0ff",
+                    "surface-container-low": "#F5F4F0",
+                    "glass-border": "rgba(255, 255, 255, 0.3)",
+                    "surface-container-highest": "#e4e1ed",
+                    "tertiary-fixed-dim": "#ffb597",
+                    "primary-container": "#4338ca",
+                    "outline-variant": "#c7c4d7",
+                    "secondary-container": "#e21e49",
+                    "inverse-surface": "#302f39",
+                    "on-secondary-fixed": "#40000c",
+                    "surface-container-high": "#eae6f3",
+                    "on-surface": "#1b1b23",
+                    "error-container": "#ffdad6",
+                    "tertiary-container": "#8f3400",
+                    "glass-bg": "rgba(255, 255, 255, 0.4)",
+                    "surface-bright": "#fcf8ff",
+                    "on-secondary-container": "#fffbff",
+                    "background": "#fcf8ff",
+                    "inverse-on-surface": "#f3effb",
+                    "on-primary-fixed": "#100069",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "tertiary": "#692400",
+                    "on-surface-variant": "#334155",
+                    "secondary-fixed": "#ffdada",
+                    "on-secondary": "#ffffff",
+                    "surface": "#FCFBF8",
+                    "on-tertiary-container": "#ffb393",
+                    "secondary-fixed-dim": "#ffb3b6",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed-variant": "#372abf",
+                    "surface-variant": "#e4e1ed",
+                    "secondary": "#ba0035",
+                    "outline": "#777586",
+                    "surface-container": "#f0ecf8",
+                    "on-background": "#1b1b23",
+                    "primary-fixed": "#e3dfff",
+                    "primary": "#2a14b4",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed-variant": "#920028",
+                    "tertiary-fixed": "#ffdbcd",
+                    "on-tertiary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "surface-tint": "#5148d7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "xs": "8px",
+                    "unit": "4px",
+                    "lg": "40px",
+                    "xl": "64px",
+                    "md": "24px",
+                    "sm": "16px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg": [
+                            "Inter"
+                    ],
+                    "display-lg": [
+                            "Inter"
+                    ],
+                    "headline-md": [
+                            "Inter"
+                    ],
+                    "body-lg": [
+                            "Newsreader"
+                    ],
+                    "label-md": [
+                            "Inter"
+                    ],
+                    "body-md": [
+                            "Newsreader"
+                    ]
+            },
+            "fontSize": {
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-lg": [
+                            "20px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "letterSpacing": "0.01em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.surface-container-low');
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface antialiased min-h-screen relative pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-4 inset-x-4 rounded-full z-50 bg-white/40 dark:bg-slate-900/40 backdrop-blur-[32px] border border-white/20 dark:border-white/10 shadow-2xl shadow-indigo-900/5 hidden md:flex">
+<div class="flex justify-between items-center px-6 h-16 w-full">
+<div class="text-lg font-bold text-indigo-900 dark:text-indigo-100 font-sans tracking-tight">El Portal de Bolsillo</div>
+<nav class="flex gap-8">
+<a class="text-slate-600 dark:text-slate-400 font-label-md text-label-md hover:text-indigo-600 transition-colors" href="#">Inicio</a>
+<a class="text-slate-600 dark:text-slate-400 font-label-md text-label-md hover:text-indigo-600 transition-colors" href="#">Biblioteca</a>
+<a class="text-slate-600 dark:text-slate-400 font-label-md text-label-md hover:text-indigo-600 transition-colors" href="#">Explorar</a>
+</nav>
+<div class="flex items-center gap-4 text-indigo-700 dark:text-indigo-400">
+<button class="hover:bg-white/20 transition-all duration-300 rounded-full p-2 scale-95 active:scale-90">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button class="hover:bg-white/20 transition-all duration-300 rounded-full p-2 scale-95 active:scale-90">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="hover:bg-white/20 transition-all duration-300 rounded-full p-2 scale-95 active:scale-90">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Mobile Nav Header -->
+<header class="md:hidden flex justify-between items-center p-4 sticky top-0 z-40 bg-surface-container-low/80 backdrop-blur-md">
+<button class="text-on-surface p-2 bg-surface-container-lowest rounded-full shadow-sm">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<button class="text-on-surface p-2 bg-surface-container-lowest rounded-full shadow-sm">
+<span class="material-symbols-outlined" data-icon="favorite_border">favorite_border</span>
+</button>
+</header>
+<!-- Hero Section -->
+<section class="relative w-full h-[512px] md:h-[716px] -mt-[72px] md:-mt-0">
+<div class="absolute inset-0 w-full h-full">
+<img alt="Hero background" class="w-full h-full object-cover object-center" data-alt="Cinematic wide shot of a futuristic cyberpunk city alleyway at night, neon lights reflecting on wet pavement, moody atmosphere, highly detailed" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlRUEmSmKCvbdNXEYzoEPI8EVw5innXmq_jj0YcsbRjUiY-6_sOq4tAFPmA9JJzJ2sueOaHqNQqfDa9RWIt_2aBcYmq93RNA8EDOF0QLDru-FteG1L15H6zxgw1_Z2DY4QpM5TfIgHBjpYAxLf71palgFv6w2JcitSs7_pdAUNpRx42v7MChPFBnNgbIDEceo8iaZcUgnbHP-StCPFc-SEUokLBuz3XIwwHrT-0MrQoX1SAQQ4i-JRL3lNQP6rU5FpOkb_5KON5qI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-surface-container-low/60 to-transparent"></div>
+</div>
+</section>
+<!-- Content Container -->
+<main class="relative z-10 max-w-7xl mx-auto px-4 md:px-margin-desktop -mt-32 md:-mt-48 flex flex-col md:flex-row gap-lg">
+<!-- Sidebar: Image & Meta -->
+<aside class="w-full md:w-1/3 lg:w-1/4 shrink-0 flex flex-col gap-md">
+<!-- Cover Art -->
+<div class="rounded-xl overflow-hidden shadow-[0_40px_80px_-20px_rgba(42,20,180,0.15)] aspect-[2/3] bg-surface-container-lowest relative group">
+<img alt="Manga Cover" class="w-full h-full object-cover" data-alt="Close up portrait of an anime style character with glowing blue eyes, dramatic side lighting, dark moody background, high resolution digital art" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMDHKl8JGa3nFuVPLr5bIjiqCREiNXSh5ctq_ewJDeIKngecbYeFB0_I3R0N0agJGp4ViHE6eLO-eGFiJZe-inJakyKoEknyUTpbLFCYmgVl-uiMGbKS1FTql9MqSSzFyJQMj6dyIJeNC6Xgi-gqmU3ysVUxwRgx8f-M5EFkVOxC830MCpdo_YiU1E645rYD7XjtL1gceR3BPt_ouvemxKJHOhiwxIWijS4CQkB3iF9FyMR4YtSYIzPZ8mCOAiS3D20Ob7Wt2UMyI"/>
+</div>
+<!-- Mobile Only Info -->
+<div class="md:hidden flex flex-col gap-xs mt-xs text-center">
+<h1 class="font-display-lg text-display-lg text-on-surface">Neon Genesis</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Takeshi Obata</p>
+</div>
+<!-- Tags -->
+<div class="flex flex-wrap gap-xs md:mt-md justify-center md:justify-start">
+<span class="px-3 py-1 bg-surface-container-lowest border border-white/10 rounded-full font-label-md text-label-md text-on-surface-variant shadow-sm">Sci-Fi</span>
+<span class="px-3 py-1 bg-surface-container-lowest border border-white/10 rounded-full font-label-md text-label-md text-on-surface-variant shadow-sm">Cyberpunk</span>
+<span class="px-3 py-1 bg-surface-container-lowest border border-white/10 rounded-full font-label-md text-label-md text-on-surface-variant shadow-sm">Acción</span>
+<span class="px-3 py-1 bg-primary-container text-white rounded-full font-label-md text-label-md shadow-sm">En emisión</span>
+</div>
+<!-- Stats Glass Panel -->
+<div class="bg-glass-bg backdrop-blur-[32px] border border-glass-border rounded-xl p-md flex flex-col gap-sm shadow-[0_20px_40px_-10px_rgba(0,0,0,0.05)] mt-xs">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-2"><span class="material-symbols-outlined text-[18px]">star</span> Calificación</span>
+<span class="font-label-md text-label-md font-semibold text-on-surface">4.9/5</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-2"><span class="material-symbols-outlined text-[18px]">visibility</span> Vistas</span>
+<span class="font-label-md text-label-md font-semibold text-on-surface">1.2M</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-2"><span class="material-symbols-outlined text-[18px]">update</span> Última act.</span>
+<span class="font-label-md text-label-md font-semibold text-on-surface">Hace 2 días</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="w-full md:w-2/3 lg:w-3/4 flex flex-col gap-lg md:pt-md">
+<!-- Header Desktop -->
+<div class="hidden md:flex flex-col gap-sm">
+<h1 class="font-display-lg text-display-lg text-on-surface">Neon Genesis</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Por Takeshi Obata</p>
+</div>
+<!-- Synopsis Glass Panel -->
+<section class="bg-glass-bg backdrop-blur-[32px] border border-glass-border rounded-xl p-md lg:p-lg shadow-[0_40px_80px_-20px_rgba(0,0,0,0.05)]">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-md">Sinopsis</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-[720px]">
+                    En el año 2142, la ciudad de Neo-Tokio se yergue como el último bastión de la humanidad tras el colapso ambiental. Kael, un mercenario modificado cibernéticamente, descubre un secreto oculto en los niveles inferiores de la ciudad que podría cambiar el destino de todos. Mientras es perseguido por corporaciones despiadadas, deberá decidir si salvar a la ciudad que lo desprecia o dejarla arder.
+                </p>
+</section>
+<!-- Chapter List -->
+<section class="flex flex-col gap-sm">
+<div class="flex justify-between items-end mb-sm px-2">
+<h2 class="font-headline-md text-headline-md text-on-surface">Capítulos</h2>
+<span class="font-label-md text-label-md text-on-surface-variant">84 disponibles</span>
+</div>
+<!-- List Items -->
+<div class="flex flex-col gap-xs">
+<!-- Item 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-sm flex justify-between items-center group hover:bg-surface-container-low transition-colors duration-300 shadow-[0_8px_16px_-4px_rgba(0,0,0,0.02)] cursor-pointer">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md text-on-surface-variant w-8 text-center">84</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">El despertar del núcleo</span>
+<span class="font-body-md text-[13px] text-on-surface-variant">20 de Octubre • 32 págs</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+<!-- Item 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-sm flex justify-between items-center group hover:bg-surface-container-low transition-colors duration-300 shadow-[0_8px_16px_-4px_rgba(0,0,0,0.02)] cursor-pointer">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md text-on-surface-variant w-8 text-center">83</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface opacity-70">Sombras en el nivel 4</span>
+<span class="font-body-md text-[13px] text-on-surface-variant">13 de Octubre • 28 págs</span>
+</div>
+</div>
+<span class="font-label-md text-[12px] text-on-surface-variant bg-surface-container px-2 py-1 rounded-full">Leído</span>
+</div>
+<!-- Item 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-sm flex justify-between items-center group hover:bg-surface-container-low transition-colors duration-300 shadow-[0_8px_16px_-4px_rgba(0,0,0,0.02)] cursor-pointer">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md text-on-surface-variant w-8 text-center">82</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface opacity-70">Decisiones metálicas</span>
+<span class="font-body-md text-[13px] text-on-surface-variant">06 de Octubre • 30 págs</span>
+</div>
+</div>
+<span class="font-label-md text-[12px] text-on-surface-variant bg-surface-container px-2 py-1 rounded-full">Leído</span>
+</div>
+<button class="mt-xs py-sm text-center font-label-md text-label-md text-primary hover:text-primary-fixed-variant transition-colors">
+                        Ver todos los capítulos
+                    </button>
+</div>
+</section>
+</div>
+</main>
+<!-- Floating Action Button (Read Now) -->
+<div class="fixed bottom-24 right-8 md:bottom-8 z-40">
+<button class="bg-primary text-white h-[56px] px-8 rounded-full shadow-[0_20px_40px_rgba(42,20,180,0.3)] flex items-center justify-center gap-2 hover:bg-on-primary-fixed-variant transition-all duration-300 active:scale-95 font-label-md text-label-md tracking-wide">
+<span class="material-symbols-outlined" data-weight="fill">play_arrow</span>
+            Leer ahora
+        </button>
+</div>
+</body></html>

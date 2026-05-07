@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Webtoon Reader - Pocket Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=Newsreader:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#ffb393",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#302f39",
+                        "on-tertiary-fixed": "#360f00",
+                        "surface-container-highest": "#e4e1ed",
+                        "surface-container-high": "#eae6f3",
+                        "on-surface-variant": "#334155",
+                        "surface": "#FCFBF8",
+                        "inverse-on-surface": "#f3effb",
+                        "on-primary-container": "#c1beff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#1b1b23",
+                        "error": "#ba1a1a",
+                        "surface-container": "#f0ecf8",
+                        "surface-tint": "#5148d7",
+                        "secondary": "#ba0035",
+                        "on-secondary-fixed-variant": "#920028",
+                        "on-secondary-fixed": "#40000c",
+                        "on-primary-fixed": "#100069",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "surface-container-low": "#F5F4F0",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#692400",
+                        "glass-border": "rgba(255, 255, 255, 0.3)",
+                        "primary": "#2a14b4",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c7c4d7",
+                        "inverse-primary": "#c3c0ff",
+                        "surface-dim": "#dcd8e4",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e4e1ed",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#e3dfff",
+                        "secondary-fixed-dim": "#ffb3b6",
+                        "primary-container": "#4338ca",
+                        "on-surface": "#1E293B",
+                        "secondary-container": "#e21e49",
+                        "tertiary-fixed-dim": "#ffb597",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "glass-bg": "rgba(255, 255, 255, 0.4)",
+                        "outline": "#777586",
+                        "on-secondary-container": "#fffbff",
+                        "tertiary-fixed": "#ffdbcd",
+                        "tertiary-container": "#8f3400",
+                        "secondary-fixed": "#ffdada",
+                        "on-primary-fixed-variant": "#372abf",
+                        "background": "#fcf8ff",
+                        "surface-bright": "#fcf8ff",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "8px",
+                        "sm": "16px",
+                        "gutter": "24px",
+                        "md": "24px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "64px",
+                        "unit": "4px",
+                        "lg": "40px",
+                        "xl": "64px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Newsreader"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Newsreader"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["20px", { "lineHeight": "32px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-[32px] border-b border-white/20 shadow-[0_40px_60px_-15px_rgba(0,0,0,0.04)] transition-opacity duration-300">
+<div class="flex justify-between items-center px-6 py-4 w-full max-w-full mx-auto">
+<div class="flex items-center gap-4">
+<a class="text-xl font-black text-indigo-900 tracking-tighter hover:opacity-70 transition-opacity" href="#">Pocket Portal</a>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="font-['Inter'] text-sm tracking-wide font-medium text-slate-500 hover:bg-indigo-50/50 transition-colors duration-300 px-3 py-2 rounded-lg" href="#">Library</a>
+<a class="font-['Inter'] text-sm tracking-wide font-medium text-slate-500 hover:bg-indigo-50/50 transition-colors duration-300 px-3 py-2 rounded-lg" href="#">Discover</a>
+<a class="font-['Inter'] text-sm tracking-wide font-medium text-indigo-600 font-bold border-b-2 border-indigo-600 px-3 py-2" href="#">Read</a>
+</nav>
+<div class="flex items-center gap-4 text-indigo-700">
+<button aria-label="Bookmark" class="p-2 hover:bg-indigo-50/50 rounded-full transition-colors duration-300">
+<span class="material-symbols-outlined">bookmark</span>
+</button>
+<button aria-label="Settings" class="p-2 hover:bg-indigo-50/50 rounded-full transition-colors duration-300">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<img alt="User profile" class="w-8 h-8 rounded-full object-cover" data-alt="Portrait of a young woman with natural makeup, soft lighting, neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGZVOzBis8mxUYz0jF7Y3o-PXedOqLfaLvSrTUNbIs19ZI-b57mc4tWNqKjparp3mskjB3LWlHwAyDBLDOESDGwtNSQ0udwgnZYU_ol05hw8zlihT2BwAoWzc8lVQAE-CQdhnsMkT-qhKnqnFZRUziOpalpO69cV_9Y0cxImRXEx4xGPkwrYZw6htK7gLCGrtDnbbjsaUV77yTw08MkD3kELeqVz_TpuXVV6Zj5Z4eWwy2hn7AgO0J-ypQp9I7rMw_E9z7N2E86hw"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area (Manga Reader) -->
+<main class="pt-[88px] pb-32 flex flex-col items-center w-full min-h-screen">
+<!-- Reader Container -->
+<div class="w-full max-w-[720px] mx-auto flex flex-col bg-surface shadow-[0_40px_60px_-15px_rgba(0,0,0,0.04)]">
+<!-- Chapter Info Header (Subtle) -->
+<div class="py-lg px-gutter text-center space-y-sm">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">The Silent Echoes</h1>
+<p class="font-label-md text-label-md text-outline">Chapter 42: A New Dawn</p>
+</div>
+<!-- Manga Pages (Vertical Scroll) -->
+<div class="w-full flex flex-col gap-0 leading-none">
+<img alt="Manga panel 1" class="w-full object-cover block m-0 p-0" data-alt="Detailed anime style illustration of a sprawling fantasy city at sunrise, soft pastel colors, cinematic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAE9HxVoQs_s55vRO5Ba5AbGDJJ2f9DU8ocxl5-wXWPu4-k6sqCfhMUSTvzFOHMroME4RM8m6GIFx0Ya6uqPjQoqM6qDGwcV8HhDu63hml2X69Ma7PAQGo7gkF5LrhsNOUysUscNSsvNd4CWVep1ZaGAhYceyDsmMSsodcHtC7c3Hj54eMUB0q7P_1HEL7b0GeoAgH-B7-W-eav1dI8wT_b_a8RGbEE5eFVQXtHSCnyive7MSy6V15gGRCJVBiWE2JZlGi_tKj-G2Y"/>
+<img alt="Manga panel 2" class="w-full object-cover block m-0 p-0" data-alt="Close up anime style illustration of a character's determined eyes, intense emotion, dramatic shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBjvNPytFgwnQyorvsfxA1A6_8k8tQvYIIJK2WPmnTTXI_kHnyHje3e8O1Ewm_LX0tfeDLVyum2aOkmIQ_pCnmqGiipKzEvCVCWf5NnpMutYSE4XEnajz0Ofx5JhXne8I1LyQ3NTLlLcTWqBwAb0K_houNII5LC6H0U37wFnCH5uBVPZqotTl9CivEluOrOG8dsjOj1uvPSdIbJH-B8y5kHo1an5Ixkmn0WqkGoLyfGzU1KQeAnrZzI4ezk7CEMhg40ap6BO8saB0"/>
+<img alt="Manga panel 3" class="w-full object-cover block m-0 p-0" data-alt="Action packed anime style illustration of two characters clashing swords, dynamic pose, motion lines, high energy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBB28T6PQ829pRNp18W1HmiqtOlo23G33_LoV5QVx_JfAFZo6GBetX8UETG7NUB_0-cbtf-xLPnyy2YOjfv-a1u6593c4Ks0MfcAFMP3mW3YpRHMBpp3Zo2UvMv9wbwg-LPkW7gEwvBQDcOjTtEw21GzeB52Uk9GBKWELGmydKzKvNcmhvHyFsVQ7KL6iqacERH26xAZ8ntwRPUhuyDenSOaRJA9rjo6OeZRT5dL5I2S05q5QynbS-VmF2F2ejYJ9zbexyqOFBZkI8"/>
+<img alt="Manga panel 4" class="w-full object-cover block m-0 p-0" data-alt="Anime style illustration of a serene forest path with light filtering through the trees, peaceful atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBx9B7GxY_eGCf1jvhKZ0VXdONaQ4nWXH9u2irp2MA2fpfCZcVm2mZLTwFHducb0zx37FczJg7KIvJfwjk3QnAE-WzreGqPm9pUGAN-seVFPVU_kSUQBxOR_xCj_y8a_Tgl-B0FFgxDgK34U9Pyq8nqur7l7Z3y6pTc4gT-y2AQDzpjPpXUdbgq3vSUistREkeonHfwBpOCvTxNXgdBaIpV4JLycnO8-4tkVVGk7Z2E0AuMdvMT6v3mjLmcvu7C9yIZsrlSN_PVeo0"/>
+</div>
+<!-- End of Chapter Marker -->
+<div class="py-xl flex justify-center items-center">
+<div class="w-16 h-1 bg-outline-variant rounded-full opacity-50"></div>
+</div>
+</div>
+</main>
+<!-- Floating Reader Bar (Glassmorphism) -->
+<div class="fixed bottom-lg left-1/2 -translate-x-1/2 z-40 bg-white/60 backdrop-blur-[40px] border border-white/30 rounded-full shadow-[0_20px_40px_rgba(67,56,202,0.1)] px-6 py-3 flex items-center gap-8">
+<!-- Previous Chapter -->
+<button aria-label="Previous Chapter" class="flex items-center justify-center p-2 text-on-surface-variant hover:text-primary transition-colors group">
+<span class="material-symbols-outlined text-2xl group-hover:-translate-x-1 transition-transform">chevron_left</span>
+</button>
+<!-- Chapter Selector / Scrubber -->
+<div class="flex items-center gap-4 text-center font-label-md text-label-md text-on-surface-variant min-w-[120px] justify-center cursor-pointer hover:text-primary transition-colors">
+<span>Ch. 42</span>
+<span class="material-symbols-outlined text-sm opacity-50">expand_more</span>
+</div>
+<!-- Next Chapter -->
+<button aria-label="Next Chapter" class="flex items-center justify-center p-2 text-on-surface-variant hover:text-primary transition-colors group">
+<span class="material-symbols-outlined text-2xl group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+<!-- Separator -->
+<div class="w-px h-6 bg-outline-variant opacity-30"></div>
+<!-- Reader Settings -->
+<button aria-label="Reader Settings" class="flex items-center justify-center p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">tune</span>
+</button>
+</div>
+</body></html>

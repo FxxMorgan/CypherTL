@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>El Canto del Océano Profundo - Vista de Lectura</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#FFFFFF",
+                        "surface-tint": "#5148d7",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "secondary-container": "#e21e49",
+                        "on-secondary-container": "#fffbff",
+                        "on-background": "#1b1b23",
+                        "on-primary-container": "#c1beff",
+                        "glass-border": "rgba(255, 255, 255, 0.3)",
+                        "inverse-primary": "#c3c0ff",
+                        "tertiary-container": "#8f3400",
+                        "tertiary-fixed-dim": "#ffb597",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "surface": "#FCFBF8",
+                        "secondary-fixed-dim": "#ffb3b6",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#920028",
+                        "tertiary": "#692400",
+                        "on-primary-fixed-variant": "#372abf",
+                        "surface-container-low": "#F5F4F0",
+                        "surface-bright": "#fcf8ff",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#40000c",
+                        "surface-container-high": "#eae6f3",
+                        "primary-fixed": "#e3dfff",
+                        "on-primary": "#ffffff",
+                        "primary": "#2a14b4",
+                        "on-surface-variant": "#464554",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#360f00",
+                        "inverse-surface": "#302f39",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#dcd8e4",
+                        "on-surface": "#1b1b23",
+                        "primary-container": "#4338ca",
+                        "surface-variant": "#e4e1ed",
+                        "tertiary-fixed": "#ffdbcd",
+                        "glass-bg": "rgba(255, 255, 255, 0.4)",
+                        "secondary": "#ba0035",
+                        "inverse-on-surface": "#f3effb",
+                        "on-primary-fixed": "#100069",
+                        "secondary-fixed": "#ffdada",
+                        "surface-container-highest": "#e4e1ed",
+                        "on-error-container": "#93000a",
+                        "outline": "#777586",
+                        "surface-container": "#f0ecf8",
+                        "on-tertiary-container": "#ffb393",
+                        "background": "#fcf8ff",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c7c4d7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "sm": "16px",
+                        "margin-mobile": "16px",
+                        "lg": "40px",
+                        "xl": "64px",
+                        "unit": "4px",
+                        "margin-desktop": "64px",
+                        "xs": "8px",
+                        "md": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Newsreader", "serif"],
+                        "display-lg": ["Inter", "sans-serif"],
+                        "label-md": ["Inter", "sans-serif"],
+                        "headline-md": ["Inter", "sans-serif"],
+                        "headline-lg": ["Inter", "sans-serif"],
+                        "body-md": ["Newsreader", "serif"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["20px", {"lineHeight": "32px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #FCFBF8; } /* surface cream */
+        .glass-panel {
+            background-color: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(32px);
+            -webkit-backdrop-filter: blur(32px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .soft-shadow {
+            box-shadow: 0 40px 80px -10px rgba(0, 0, 0, 0.04), 0 20px 40px -10px rgba(0, 0, 0, 0.02);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen relative pb-32">
+<!-- TopAppBar (from JSON specs) -->
+<header class="flex justify-between items-center w-full px-6 py-4 sticky top-0 z-50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-2xl shadow-sm border-b border-white/20 dark:border-slate-800/50">
+<div class="flex items-center gap-4">
+<button class="hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors p-2 rounded-full text-indigo-700 dark:text-indigo-400">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<span class="text-lg font-semibold text-slate-900 dark:text-slate-100 font-inter tracking-tight">Pocket Portal</span>
+</div>
+<div class="flex items-center gap-2 text-indigo-700 dark:text-indigo-400">
+<button class="hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors p-2 rounded-full"><span class="material-symbols-outlined">bookmark</span></button>
+<button class="hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors p-2 rounded-full"><span class="material-symbols-outlined">share</span></button>
+<button class="hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors p-2 rounded-full"><span class="material-symbols-outlined">more_vert</span></button>
+</div>
+</header>
+<!-- Main Reading Canvas -->
+<main class="max-w-[720px] mx-auto px-gutter pt-xl pb-margin-desktop">
+<!-- Header Image & Title -->
+<div class="mb-xl text-center flex flex-col items-center">
+<div class="w-full h-48 rounded-2xl mb-lg overflow-hidden soft-shadow relative">
+<img alt="Abstract deep ocean waves dissolving into mist, ethereal lighting, moody cinematic blues and soft whites" class="w-full h-full object-cover opacity-80 mix-blend-multiply" data-alt="Abstract deep ocean waves dissolving into mist, ethereal lighting, moody cinematic blues and soft whites" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCS-cz1Vz6Dl1qvjYBxhz36rZ-ieAoN43Tr-HNrdsMJzb7hZWgmz9-E2sF65VJDLRSvGXWErXwjEAPq609PGuFzbRWX2nhGChQVibYeGqQZrUdXlJ8D2NDI7yLxqwr29EQJc4KWkL8GHSjepXA4oy5HQRBi0s1bT_VTMm5bEO8feSoqsxAO_R70zQnd-efv6tD39FNhMVE8DHINdLyr_aYY_m0P3RBSSiqbrpezrbfcQdCklzdQVx_CKkS9OzXcdB_ocjTlLqaM45g"/>
+</div>
+<h2 class="font-label-md text-label-md text-surface-tint uppercase tracking-widest mb-4">Volumen 1 • Capítulo 4</h2>
+<h1 class="font-display-lg text-display-lg text-on-background mb-6">El Abismo de Cristal</h1>
+</div>
+<!-- Reading Content -->
+<article class="font-body-lg text-body-lg text-on-background space-y-8">
+<p>
+                El sonido de las olas no llegaba a estas profundidades. Aquí, en el silencio absoluto de la fosa de Mariana, la luz era un recuerdo lejano, un mito susurrado entre las corrientes heladas. Lyra ajustó la presión de su traje bioluminiscente, sintiendo el leve zumbido de los motores de compensación contra su columna.
+            </p>
+<p>
+                A su alrededor, formaciones de cristal translúcido se alzaban como catedrales hundidas. No eran corales; eran estructuras de una simetría imposible, ángulos perfectos que desafiaban la erosión de milenios. 
+            </p>
+<p>
+                —Señal estabilizada —murmuró la voz de Kael a través del intercomunicador, sonando lejana y distorsionada por la inmensa masa de agua que los separaba de la superficie—. ¿Ves algo, Lyra?
+            </p>
+<p>
+                Ella levantó una mano enguantada. La suave luz cian de sus palmas iluminó una de las espirales cristalinas. Dentro, atrapada como un insecto en ámbar, flotaba una esfera perfecta de un material que parecía tragar la poca luz que ella emitía.
+            </p>
+<p>
+                —Veo... el origen —respondió ella, su aliento condensándose en la mascarilla—. El Canto no es una frecuencia sísmica, Kael. Es un idioma. Y está grabado aquí.
+            </p>
+<p>
+                Al tocar la superficie del cristal, una vibración sorda recorrió el fondo marino. No era un sonido, sino una onda táctil que resonó en sus propios huesos. De repente, las catedrales de cristal a su alrededor comenzaron a brillar al unísono, no con bioluminiscencia, sino con un pulso de energía pura, índigo y deslumbrante.
+            </p>
+</article>
+<!-- Chapter Navigation -->
+<div class="flex flex-col sm:flex-row justify-between items-center mt-xl pt-lg gap-4">
+<button class="w-full sm:w-auto px-8 py-4 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md hover:bg-surface-dim transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                Capítulo Anterior
+            </button>
+<button class="w-full sm:w-auto px-8 py-4 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-colors soft-shadow flex items-center justify-center gap-2">
+                Siguiente Capítulo
+                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<!-- Comments Section (Glassmorphism) -->
+<section class="mt-xl glass-panel rounded-[2rem] p-lg soft-shadow">
+<div class="flex items-center justify-between mb-8">
+<h3 class="font-headline-md text-headline-md text-on-background">Comentarios (24)</h3>
+<button class="font-label-md text-label-md text-surface-tint flex items-center gap-2">
+<span class="material-symbols-outlined">sort</span> Ordenar
+                </button>
+</div>
+<!-- Add Comment Input -->
+<div class="flex gap-4 mb-8">
+<div class="w-10 h-10 rounded-full bg-surface-dim flex-shrink-0 overflow-hidden">
+<img alt="Portrait of a young woman with soft natural lighting looking slightly off camera" class="w-full h-full object-cover" data-alt="Portrait of a young woman with soft natural lighting looking slightly off camera" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVYZ4wrPB-I_j-aY8WGpO0DS0NZ_LJpdcOe1AD5tSPGxGmp0rZ0iNYaWMPmj03mnyRN_YmmFdJDlENGYCYUKQT2JWadlHF4kT7KqyapQzdJ5K3tbvGLkoDoUO7Uz7tpDS5QJUm0XrteHJ4N4aqZjVd-JBhsliP5mdTPgoiA3lDNWXJsq3FNq8RSHR4vOhJoE_pa7009HaE2RDGccfPtI3Drsl4sFBlhd7-dZ_m_Be7MsDw_VDYQFK_Vp4vcQkq5q583P1VQXMA-O0"/>
+</div>
+<div class="flex-grow">
+<input class="w-full bg-surface-container-lowest/50 border-none rounded-xl px-4 py-3 font-body-md text-body-md text-on-background placeholder-on-surface-variant/50 focus:ring-2 focus:ring-primary-container focus:bg-surface-container-lowest transition-all soft-shadow" placeholder="Añadir un comentario..." type="text"/>
+</div>
+</div>
+<!-- Comment List -->
+<div class="space-y-6">
+<!-- Comment 1 -->
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-dim flex-shrink-0 flex items-center justify-center text-on-surface-variant font-label-md">J</div>
+<div>
+<div class="flex items-baseline gap-2 mb-1">
+<span class="font-label-md text-label-md text-on-background font-semibold">Javier M.</span>
+<span class="text-[12px] text-outline">Hace 2 horas</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">La tensión en esta escena está increíblemente bien construida. El contraste entre el silencio de la fosa y la revelación final es poético.</p>
+<div class="flex items-center gap-4 mt-2 text-outline">
+<button class="flex items-center gap-1 hover:text-surface-tint transition-colors"><span class="material-symbols-outlined text-[16px]">favorite</span> 12</button>
+<button class="flex items-center gap-1 hover:text-surface-tint transition-colors font-label-md text-[12px]">Responder</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Reader Bar (Glassmorphism) -->
+<div class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 glass-panel rounded-full px-8 py-3 flex items-center gap-8 soft-shadow">
+<!-- Font Selection -->
+<div class="flex items-center gap-1 bg-surface-container-lowest/40 rounded-full p-1">
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface bg-surface-container-lowest shadow-sm font-serif transition-colors">A</button>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface font-sans transition-colors">A</button>
+</div>
+<!-- Divider -->
+<div class="w-[1px] h-6 bg-glass-border"></div>
+<!-- Size Controls -->
+<div class="flex items-center gap-4 text-on-surface">
+<button class="w-8 h-8 flex items-center justify-center hover:text-surface-tint transition-colors rounded-full hover:bg-surface-container-lowest/50"><span class="material-symbols-outlined">remove</span></button>
+<span class="font-label-md text-label-md w-8 text-center">100%</span>
+<button class="w-8 h-8 flex items-center justify-center hover:text-surface-tint transition-colors rounded-full hover:bg-surface-container-lowest/50"><span class="material-symbols-outlined">add</span></button>
+</div>
+<!-- Divider -->
+<div class="w-[1px] h-6 bg-glass-border"></div>
+<!-- Progress Indicator -->
+<div class="flex items-center gap-3">
+<div class="w-32 h-1.5 bg-surface-container-highest/50 rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[65%] rounded-full"></div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant w-10">65%</span>
+</div>
+<!-- Settings icon -->
+<button class="w-8 h-8 flex items-center justify-center text-on-surface-variant hover:text-surface-tint transition-colors ml-2">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</body></html>

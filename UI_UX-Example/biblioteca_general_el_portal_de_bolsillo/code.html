@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pocket Portal - Library</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#ffb597",
+                        "glass-border": "rgba(255, 255, 255, 0.3)",
+                        "surface-bright": "#fcf8ff",
+                        "on-secondary-fixed-variant": "#920028",
+                        "tertiary-fixed": "#ffdbcd",
+                        "on-secondary": "#ffffff",
+                        "primary": "#2a14b4",
+                        "outline-variant": "#c7c4d7",
+                        "surface-container-lowest": "#FFFFFF",
+                        "surface": "#FCFBF8",
+                        "glass-bg": "rgba(255, 255, 255, 0.4)",
+                        "surface-dim": "#dcd8e4",
+                        "tertiary": "#692400",
+                        "tertiary-container": "#8f3400",
+                        "secondary-fixed-dim": "#ffb3b6",
+                        "inverse-on-surface": "#f3effb",
+                        "on-primary-fixed": "#100069",
+                        "surface-container-high": "#eae6f3",
+                        "surface-tint": "#5148d7",
+                        "primary-fixed": "#e3dfff",
+                        "surface-container-highest": "#e4e1ed",
+                        "surface-container-low": "#F5F4F0",
+                        "secondary-fixed": "#ffdada",
+                        "inverse-surface": "#302f39",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#c3c0ff",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#334155",
+                        "secondary-container": "#e21e49",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "primary-container": "#4338ca",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-surface": "#1b1b23",
+                        "on-tertiary-fixed": "#360f00",
+                        "on-secondary-container": "#fffbff",
+                        "on-primary-fixed-variant": "#372abf",
+                        "on-primary-container": "#c1beff",
+                        "surface-container": "#f0ecf8",
+                        "on-tertiary-container": "#ffb393",
+                        "surface-variant": "#e4e1ed",
+                        "on-background": "#1b1b23",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#40000c",
+                        "background": "#fcf8ff",
+                        "secondary": "#ba0035",
+                        "error-container": "#ffdad6",
+                        "outline": "#777586"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "8px",
+                        "lg": "40px",
+                        "gutter": "24px",
+                        "sm": "16px",
+                        "margin-desktop": "64px",
+                        "margin-mobile": "16px",
+                        "unit": "4px",
+                        "xl": "64px",
+                        "md": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Newsreader", "serif"],
+                        "headline-lg": ["Inter", "sans-serif"],
+                        "label-md": ["Inter", "sans-serif"],
+                        "headline-md": ["Inter", "sans-serif"],
+                        "display-lg": ["Inter", "sans-serif"],
+                        "body-lg": ["Newsreader", "serif"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["20px", { "lineHeight": "32px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface min-h-screen font-body-md text-body-md overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container antialiased">
+<!-- TopAppBar (Web) -->
+<header class="hidden md:flex justify-between items-center px-6 py-4 w-full max-w-screen-2xl mx-auto fixed top-0 z-50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl bg-gradient-to-b from-white/80 to-transparent shadow-[0_8px_32px_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-4">
+<span class="text-2xl font-light tracking-tighter text-indigo-900 dark:text-white font-headline-lg text-headline-lg">Pocket Portal</span>
+</div>
+<div class="flex-1 flex justify-end mr-8">
+<div class="relative w-64 group">
+<input class="w-full bg-surface-container-lowest rounded-full py-2 pl-4 pr-10 text-on-surface placeholder:text-outline focus:outline-none focus:ring-0 border-none shadow-[0_8px_32px_rgba(0,0,0,0.02)] focus:shadow-[0_8px_32px_rgba(0,0,0,0.08)] border-b-2 border-transparent focus:border-primary transition-all duration-300 font-label-md text-label-md" placeholder="Search..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">search</span>
+</div>
+</div>
+<nav class="flex items-center gap-6">
+<div class="flex gap-4 items-center">
+<button class="text-indigo-700 dark:text-indigo-400 hover:bg-indigo-50/50 dark:hover:bg-slate-800/50 transition-all duration-300 rounded-full p-2 scale-95 active:scale-90 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-indigo-700 dark:text-indigo-400 hover:bg-indigo-50/50 dark:hover:bg-slate-800/50 transition-all duration-300 rounded-full p-2 scale-95 active:scale-90 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</nav>
+</header>
+<!-- SideNavBar (Web) -->
+<aside class="hidden md:flex flex-col pt-24 pb-8 space-y-2 h-screen w-64 fixed left-0 top-0 rounded-r-[40px] bg-white/40 dark:bg-slate-950/40 backdrop-blur-2xl shadow-2xl z-40 border-r border-glass-border">
+<div class="px-8 mb-8 mt-12">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-1">Library</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Explore the Portal</p>
+</div>
+<nav class="flex-1 space-y-2 px-4">
+<a class="flex items-center gap-4 text-slate-600 dark:text-slate-400 mx-4 py-3 px-6 hover:translate-x-1 transition-transform hover:bg-white/80 dark:hover:bg-slate-800/80 rounded-full font-sans text-sm font-medium ease-out duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="book_2">book_2</span>
+<span>Manga</span>
+</a>
+<a class="flex items-center gap-4 text-slate-600 dark:text-slate-400 mx-4 py-3 px-6 hover:translate-x-1 transition-transform hover:bg-white/80 dark:hover:bg-slate-800/80 rounded-full font-sans text-sm font-medium ease-out duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span>Novels</span>
+</a>
+<a class="flex items-center gap-4 text-slate-600 dark:text-slate-400 mx-4 py-3 px-6 hover:translate-x-1 transition-transform hover:bg-white/80 dark:hover:bg-slate-800/80 rounded-full font-sans text-sm font-medium ease-out duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="movie">movie</span>
+<span>Anime</span>
+</a>
+<a class="flex items-center gap-4 text-slate-600 dark:text-slate-400 mx-4 py-3 px-6 hover:translate-x-1 transition-transform hover:bg-white/80 dark:hover:bg-slate-800/80 rounded-full font-sans text-sm font-medium ease-out duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span>Seasonal</span>
+</a>
+<a class="flex items-center gap-4 text-slate-600 dark:text-slate-400 mx-4 py-3 px-6 hover:translate-x-1 transition-transform hover:bg-white/80 dark:hover:bg-slate-800/80 rounded-full font-sans text-sm font-medium ease-out duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="bookmark">bookmark</span>
+<span>Bookmarks</span>
+</a>
+</nav>
+<div class="px-8 mt-auto">
+<button class="w-full bg-primary text-on-primary rounded-full h-[56px] font-label-md text-label-md flex items-center justify-center hover:bg-primary-container transition-colors shadow-[0_8px_32px_rgba(0,0,0,0.1)]">Browse All</button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="pt-[100px] md:pl-[300px] pb-[120px] px-margin-mobile md:px-margin-desktop max-w-screen-2xl mx-auto min-h-screen">
+<!-- Filter Tags Section -->
+<section class="mb-xl">
+<div class="flex flex-wrap gap-sm">
+<button class="px-6 py-2 rounded-full bg-surface-container-lowest text-on-surface border border-outline/10 font-label-md text-label-md hover:bg-surface-container-low transition-colors shadow-[0_4px_16px_rgba(0,0,0,0.02)]">Acción</button>
+<button class="px-6 py-2 rounded-full bg-primary text-on-primary border border-transparent font-label-md text-label-md shadow-[0_8px_24px_rgba(42,20,180,0.2)]">Romance</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-lowest text-on-surface border border-outline/10 font-label-md text-label-md hover:bg-surface-container-low transition-colors shadow-[0_4px_16px_rgba(0,0,0,0.02)]">Sci-Fi</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-lowest text-on-surface border border-outline/10 font-label-md text-label-md hover:bg-surface-container-low transition-colors shadow-[0_4px_16px_rgba(0,0,0,0.02)]">Fantasía</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-lowest text-on-surface border border-outline/10 font-label-md text-label-md hover:bg-surface-container-low transition-colors shadow-[0_4px_16px_rgba(0,0,0,0.02)]">Slice of Life</button>
+</div>
+</section>
+<!-- Gallery Grid -->
+<section class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-gutter">
+<!-- Item 1 -->
+<article class="flex flex-col group cursor-pointer">
+<div class="aspect-[2/3] w-full rounded-xl overflow-hidden bg-surface-container-lowest shadow-[0_20px_50px_rgba(0,0,0,0.04)] mb-sm transition-transform duration-500 group-hover:-translate-y-2 group-hover:shadow-[0_30px_60px_rgba(0,0,0,0.08)] relative">
+<img alt="Manga Cover" class="w-full h-full object-cover" data-alt="close up of an open book with elegant typography on creamy paper in soft natural window light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsZRJ6swC49Vf9BW5LRsIFMbYGzwctNYBQfwA1cS6GISvgU5alIoBfxK1dE2XmQIAuKWneEm9YawS_YGpaFSCdAMvfeZElkG0SP0CI_TD-QX0BCqb_EMxfr9_K71C5f-enDWnnMvi5j_4NAzDcj5k6AcC4UvcHieZ9pFWwK-wYwxPE5VxN1r5ong8iXXCa6g-YaGKphifLFYelFwPUOka7ij_U-wI42lO1prGpkJ6f7xCBtlET5r9O3XLAxxrJr49GvQvVFROHLhs"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+</div>
+<h3 class="font-label-md text-label-md text-on-surface-variant truncate px-unit">A Tale of Two Cities</h3>
+</article>
+<!-- Item 2 -->
+<article class="flex flex-col group cursor-pointer">
+<div class="aspect-[2/3] w-full rounded-xl overflow-hidden bg-surface-container-lowest shadow-[0_20px_50px_rgba(0,0,0,0.04)] mb-sm transition-transform duration-500 group-hover:-translate-y-2 group-hover:shadow-[0_30px_60px_rgba(0,0,0,0.08)] relative">
+<img alt="Manga Cover" class="w-full h-full object-cover" data-alt="minimalist geometric abstract art with soft pastel colors in a bright gallery setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6CgtumvHB4w4-ep3_vUtsCYwo3R79-AwM0Ela74TBM59NoKBUzvfMT1viozQrC0WVzzzcOKmPZ3Mji9o029lnAMlVkX6txS5m7X8evfdrHUojagSZg4e3f0I0WEO44yViXFfSKiXQcQ19Dh8mbozvUU77UK2P0p36HgdkINJCSk_evXTy5Bu24ii7bP4wMAIJbP2OOY8DKC8Dh6ZyDsgwXuOKr1FNB-pBPEP5dKJ1kvQ65SxiuiDrpLxp0WWwtyaSXj_liA8l_qo"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+</div>
+<h3 class="font-label-md text-label-md text-on-surface-variant truncate px-unit">Neon Genesis</h3>
+</article>
+<!-- Item 3 -->
+<article class="flex flex-col group cursor-pointer">
+<div class="aspect-[2/3] w-full rounded-xl overflow-hidden bg-surface-container-lowest shadow-[0_20px_50px_rgba(0,0,0,0.04)] mb-sm transition-transform duration-500 group-hover:-translate-y-2 group-hover:shadow-[0_30px_60px_rgba(0,0,0,0.08)] relative">
+<img alt="Manga Cover" class="w-full h-full object-cover" data-alt="moody cinematic shot of a glowing lantern in a misty forest at dusk" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxp3cmeBVSzWcCcclI-Bzoczy-mfeaA1uaoiAOtr9FAvq9eFQmrdSObJKOUWedfdvOQX1c5A20iRxhvE0zl3cwogYIJhmF3ZWVgdqe3f-j5-RqsBDUyE9CVdHHQdVLlI_YVgZO5XUmbJSjvIU5C0U49W0SzXqNBefGpX-L44Ve0-xeBdSkT7fdDDEwZpiunt4EL3bf94CqQ0FJS3CEwI2O8GG9nrMPZADzn3eXBJLcQGdFAHXVddCvQsl1aJ0ULSBIDpDHfgI0G7Y"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+</div>
+<h3 class="font-label-md text-label-md text-on-surface-variant truncate px-unit">Whispering Pines</h3>
+</article>
+<!-- Item 4 -->
+<article class="flex flex-col group cursor-pointer">
+<div class="aspect-[2/3] w-full rounded-xl overflow-hidden bg-surface-container-lowest shadow-[0_20px_50px_rgba(0,0,0,0.04)] mb-sm transition-transform duration-500 group-hover:-translate-y-2 group-hover:shadow-[0_30px_60px_rgba(0,0,0,0.08)] relative">
+<img alt="Manga Cover" class="w-full h-full object-cover" data-alt="clean modern architectural interior with curved white walls and soft shadow play" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAw6z7-vOF7ruTjPgEuOLk9MbM1dg12FG7tPeuRcjctq-1iwxd2xKbqU_etm1wCH_n-LYkA6DJiU8rPvAf6hIR3u66TNJZHPiHC-iUc9XvDaj05hPOhxRhPE6aW7BODvnrdJUT9DBQ-jBOIE_ovm7wsRSar4x5aGprB21ht4c6RiLqG0SldZ6iooPFTeFk98dcCNpv35PbmXwUsyo0NqXndvL3mkSL9PxjvzLvX4KI8EdZv3r1L6HbpfM8yhWPmDh_0rfepZ53zFpk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+</div>
+<h3 class="font-label-md text-label-md text-on-surface-variant truncate px-unit">The Glass House</h3>
+</article>
+<!-- Item 5 -->
+<article class="flex flex-col group cursor-pointer">
+<div class="aspect-[2/3] w-full rounded-xl overflow-hidden bg-surface-container-lowest shadow-[0_20px_50px_rgba(0,0,0,0.04)] mb-sm transition-transform duration-500 group-hover:-translate-y-2 group-hover:shadow-[0_30px_60px_rgba(0,0,0,0.08)] relative">
+<img alt="Manga Cover" class="w-full h-full object-cover" data-alt="vibrant abstract brush strokes in warm sunset colors on a textured canvas" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzxT35QvjmYhtBQrtSCHXsz8jij9Ms7Ku5qwjZGw1Ejjt0x8agHQRCZ6EgmhUI7x7lSA-VzgRrDTpqnJE1GjSTDWlft4v5NiCOd_NDZpUAQOQrdKQ7yMhyFnPiwk1F60EHGKf5XkX2_kIq6v7S_TaTigGeWc4xfbSWMUNCupHh681gWSfqoa1GSRg-2ulY6g0IPFBtbmLgexViIZaGbiX8yRUIrtU7Vkc1FMuYRd8vS58_v06aBQXJyS2y9Sqfj-Oq6rLP4oOo8S8"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+</div>
+<h3 class="font-label-md text-label-md text-on-surface-variant truncate px-unit">Autumn Sonata</h3>
+</article>
+</section>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-8 left-0 right-0 z-50 flex justify-evenly items-center py-3 px-4 mx-auto w-fit fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md rounded-[32px] border border-white/20 bg-white/60 dark:bg-slate-900/60 backdrop-blur-3xl shadow-[0_20px_50px_rgba(0,0,0,0.1)]">
+<a class="flex flex-col items-center justify-center text-slate-400 px-6 py-2 hover:scale-110 transition-transform tap-highlight-transparent" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="grid_view">grid_view</span>
+<span class="text-[10px] font-bold tracking-widest uppercase text-indigo-600 dark:text-indigo-400">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 px-6 py-2 hover:scale-110 transition-transform tap-highlight-transparent" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="search">search</span>
+<span class="text-[10px] font-bold tracking-widest uppercase text-indigo-600 dark:text-indigo-400">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-indigo-700 bg-indigo-50/80 rounded-2xl px-6 py-2 hover:scale-110 transition-transform tap-highlight-transparent" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="auto_stories" data-weight="fill" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+<span class="text-[10px] font-bold tracking-widest uppercase text-indigo-600 dark:text-indigo-400">Library</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 px-6 py-2 hover:scale-110 transition-transform tap-highlight-transparent" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span class="text-[10px] font-bold tracking-widest uppercase text-indigo-600 dark:text-indigo-400">Profile</span>
+</a>
+</nav>
+</body></html>

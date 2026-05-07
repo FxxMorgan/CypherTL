@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Novel Reading - The Pocket Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#e3dfff",
+                        "on-tertiary-container": "#ffb393",
+                        "secondary": "#ba0035",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c7c4d7",
+                        "glass-border": "rgba(255, 255, 255, 0.3)",
+                        "secondary-fixed-dim": "#ffb3b6",
+                        "inverse-surface": "#302f39",
+                        "surface-container": "#f0ecf8",
+                        "on-primary-container": "#c1beff",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f3effb",
+                        "surface": "#FCFBF8",
+                        "surface-container-low": "#f6f2fe",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "on-surface": "#1E293B",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#e21e49",
+                        "primary-container": "#4338ca",
+                        "glass-bg": "rgba(255, 255, 255, 0.4)",
+                        "surface-variant": "#e4e1ed",
+                        "on-tertiary-fixed": "#360f00",
+                        "on-secondary-container": "#fffbff",
+                        "surface-dim": "#dcd8e4",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "tertiary": "#692400",
+                        "background": "#fcf8ff",
+                        "tertiary-container": "#8f3400",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#ffdbcd",
+                        "outline": "#777586",
+                        "on-secondary-fixed": "#40000c",
+                        "on-background": "#1b1b23",
+                        "tertiary-fixed-dim": "#ffb597",
+                        "on-primary-fixed": "#100069",
+                        "inverse-primary": "#c3c0ff",
+                        "surface-bright": "#fcf8ff",
+                        "secondary-fixed": "#ffdada",
+                        "on-surface-variant": "#464554",
+                        "primary": "#2a14b4",
+                        "surface-tint": "#5148d7",
+                        "surface-container-high": "#eae6f3",
+                        "on-primary-fixed-variant": "#372abf",
+                        "surface-container-highest": "#e4e1ed",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#920028"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "16px",
+                        "margin-desktop": "64px",
+                        "unit": "4px",
+                        "lg": "40px",
+                        "xs": "8px",
+                        "gutter": "24px",
+                        "xl": "64px",
+                        "md": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "body-lg": ["Newsreader"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Newsreader"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "body-lg": ["20px", { "lineHeight": "32px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #FCFBF8;
+            color: #1E293B;
+        }
+        /* Custom styles for the reading view to mimic Merriweather as requested in prompt, using Newsreader from config */
+        .reading-content p {
+            margin-bottom: 1.5rem;
+            text-indent: 1.5rem;
+        }
+        .reading-content p:first-of-type {
+            text-indent: 0;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="antialiased min-h-screen relative pb-40">
+<!-- Top AppBar (from JSON) -->
+<header class="fixed top-0 left-0 w-full z-50 px-4 pt-4 pb-2 flex justify-between items-center transition-transform">
+<div class="fixed top-4 left-4 right-4 rounded-2xl border border-white/20 shadow-[0_20px_40px_rgba(0,0,0,0.04)] bg-white/70 backdrop-blur-xl flex items-center justify-between p-3">
+<button class="text-indigo-600 p-2 hover:bg-white/50 transition-colors rounded-full scale-95 duration-200 ease-in-out">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="text-xl font-bold italic text-indigo-700 font-['Inter'] tracking-tight">The Pocket Portal</h1>
+<div class="w-10 h-10 rounded-full bg-surface-variant overflow-hidden">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="Close up portrait of a young woman with natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5LsgqlsrQJeO27-MSoB7MX0-ilJ7aCcpk6OKVUwZZsZ-XP9WopJ3CZCFTAwaiVorvXbDO_HQU182cKhhNy4hSvzkBg4goCKI2IAuw5CweVHqsDQNSjuK_gy-2DHOT_tsAp3SVaDZQvX1amIomSihxminJk9_uiV3blytI_oLF2ZQhuYqWHc6xC55KIQ-cTYHWHK84wfUCejMKsuxXoirdpWxhnKaETV9Op5nY7wULKGjV4vWGZpOW-L6i30LMm7EeNXyJ7ETUaAA"/>
+</div>
+</div>
+</header>
+<!-- Main Reading Canvas -->
+<main class="pt-32 px-margin-mobile md:px-margin-desktop max-w-[720px] mx-auto">
+<!-- Chapter Header -->
+<div class="mb-lg text-center">
+<span class="text-label-md font-label-md text-surface-tint uppercase tracking-widest block mb-xs">Chapter 42</span>
+<h2 class="text-headline-lg font-headline-lg text-on-surface">The Glass Citadel</h2>
+</div>
+<!-- Novel Text Content -->
+<article class="reading-content text-body-lg font-body-lg text-on-surface leading-relaxed">
+<p>The air in the Citadel was unnaturally still, holding a chill that seemed to radiate from the sheer glass walls rather than the high altitude. Elara tightened her cloak, her boots making no sound on the polished floors. They had been walking for what felt like hours, yet the endless corridors reflected the same pale, diffused light, making progress impossible to gauge.</p>
+<p>"Are you sure this is the way?" Kael whispered, his voice barely carrying over the ambient hum of the structure itself. He kept close to the inner wall, his hand resting instinctively on the hilt of his blade.</p>
+<p>"The schematics we found in the lower archives were clear," Elara replied, though her confidence was waning. "The central spire houses the resonance core. If we can reach it before the equinox..." She trailed off, the implications hanging heavily between them.</p>
+<p>Suddenly, the hum shifted pitch. It wasn't a mechanical sound, but something deeper, almost musical. The walls around them began to pulse with a faint, iridescent glow.</p>
+<p>Kael stopped dead, drawing his sword a fraction of an inch. "Did you feel that?"</p>
+<p>Elara nodded, her eyes wide. The resonance wasn't just active; it was responding to them. The glass beneath their feet vibrated with a rhythm that matched her own racing heartbeat. The Citadel wasn't just a fortress; it was alive, and it knew they were there.</p>
+</article>
+<!-- Chapter End Actions -->
+<div class="mt-xl flex flex-col items-center gap-sm pb-lg border-b border-surface-variant/50">
+<button class="w-full md:w-auto px-8 h-[56px] rounded-full bg-primary text-on-primary text-label-md font-label-md flex items-center justify-center gap-2 hover:bg-surface-tint transition-colors shadow-lg shadow-primary/20">
+<span>Next Chapter</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<div class="flex gap-4">
+<button class="p-3 rounded-full bg-glass-bg border border-glass-border shadow-sm flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+<button class="p-3 rounded-full bg-glass-bg border border-glass-border shadow-sm flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</div>
+<!-- Comments Section -->
+<section class="mt-lg">
+<h3 class="text-headline-md font-headline-md mb-md">Comments (12)</h3>
+<!-- Comment Input -->
+<div class="mb-md p-4 rounded-xl bg-surface-container-lowest shadow-[0_10px_30px_rgba(0,0,0,0.02)] border border-surface-variant/30 flex gap-4">
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden shrink-0">
+<img alt="Current User" class="w-full h-full object-cover" data-alt="Close up portrait of a young woman with natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDy_qYOki3ioEVeyPGkrfdQ-rHPlw3LV4kTdHI9JA_4iJi8XP7ZqlFDHKgf7fcdIV3ygYFmkeePUWtlGyBQNbXafAzhKzxngLp3WbCfzhRksfBY1WDq4749k1Z9wG5u6kJnyU1eWl5QGF6TakjRb_DhDm_7rHB3iJedkQPlhXppoTRHVcgEcummwK_KnS8pIrz5m0uT2vUDZGx6sx2aNLA2jJr2VfbzcJHyqwwoPQ9uPUMtVMTxgrMkwH9fp5DIuY4th3UIGDUoe-s"/>
+</div>
+<div class="flex-grow">
+<input class="w-full bg-transparent border-none focus:ring-0 p-0 text-body-md font-body-md placeholder:text-outline focus:shadow-[0_40px_80px_rgba(67,56,202,0.04)] focus:border-b-2 focus:border-primary transition-all" placeholder="Add a comment..." type="text"/>
+</div>
+</div>
+<!-- Comment List -->
+<div class="space-y-4">
+<!-- Comment Item -->
+<div class="p-4 rounded-xl bg-surface-container-low shadow-[0_5px_15px_rgba(0,0,0,0.01)] flex gap-4">
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden shrink-0">
+<img alt="User 1" class="w-full h-full object-cover" data-alt="Portrait of a young man smiling slightly" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOJM9ETOXUFCKmzStbzRB4cNQ6TTzdiaqMrGVqQHoum1IrM1zMAR_ras9szqFAGbnk2Ygey7tHoh6OOEdteska052QxKay3A1Kxb80Cm046G8FzkSVsTO4XXDPJOTDzwRUKs9yovMJG6Mj8W5viGAdzs_v2ipt_1UPJ6dOS50a_XihzNqZ_ZYpvowXDR1fqlzdy24uil2Ew5Bfh2zI78g3k71E7j9cJBl2afL2Pi14aDUfTieqwOGsekXy5W04wz6_wKHe3BXjtMA"/>
+</div>
+<div>
+<div class="flex items-baseline gap-2 mb-1">
+<span class="text-label-md font-label-md text-on-surface">ReaderOne</span>
+<span class="text-[12px] text-outline">2 hours ago</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant">The pacing in this chapter is incredible. You can really feel the tension building up!</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Reader Bar -->
+<div class="fixed bottom-[110px] left-1/2 -translate-x-1/2 z-40 bg-white/60 backdrop-blur-2xl border border-white/40 rounded-full px-6 py-3 flex items-center gap-6 shadow-[0_20px_40px_rgba(0,0,0,0.08)]">
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center p-2 rounded-full hover:bg-white/50">
+<span class="material-symbols-outlined text-[20px]">text_decrease</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center p-2 rounded-full hover:bg-white/50">
+<span class="material-symbols-outlined text-[24px]">text_increase</span>
+</button>
+<div class="w-[1px] h-6 bg-outline-variant/50"></div>
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center p-2 rounded-full hover:bg-white/50">
+<span class="material-symbols-outlined">font_download</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center p-2 rounded-full hover:bg-white/50">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+</div>
+<!-- Bottom Navigation Bar (from JSON) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-8 pb-10 pt-4 bg-white/60 backdrop-blur-2xl border-t-0">
+<div class="fixed bottom-6 left-6 right-6 rounded-full border border-white/30 shadow-[0_40px_80px_rgba(67,56,202,0.08)] bg-transparent pointer-events-none absolute inset-0 m-auto h-[72px]"></div>
+<button class="flex items-center justify-center bg-indigo-600 text-white rounded-full w-12 h-12 shadow-lg shadow-indigo-200 active:scale-90 transition-transform relative z-10">
+<span class="material-symbols-outlined">auto_stories</span>
+</button>
+<button class="flex items-center justify-center text-gray-400 w-12 h-12 hover:text-indigo-500 transition-all active:scale-90 relative z-10">
+<span class="material-symbols-outlined">explore</span>
+</button>
+<button class="flex items-center justify-center text-gray-400 w-12 h-12 hover:text-indigo-500 transition-all active:scale-90 relative z-10">
+<span class="material-symbols-outlined">local_fire_department</span>
+</button>
+<button class="flex items-center justify-center text-gray-400 w-12 h-12 hover:text-indigo-500 transition-all active:scale-90 relative z-10">
+<span class="material-symbols-outlined">library_books</span>
+</button>
+<button class="flex items-center justify-center text-gray-400 w-12 h-12 hover:text-indigo-500 transition-all active:scale-90 relative z-10">
+<span class="material-symbols-outlined">person</span>
+</button>
+</nav>
+</body></html>
